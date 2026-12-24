@@ -597,6 +597,68 @@
         .hero, .progress > div, .ring-fill, .btn, .option,
         .fade-enter-active, .fade-leave-active { transition: none; }
       }
+      /* ---------- Category / count picker ---------- */
+      .bank-counter {
+        display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline;
+        background: var(--gold-soft); border: 1px solid var(--gold);
+        border-radius: 16px; padding: 13px 16px; margin-bottom: 20px;
+        font-weight: 700; line-height: 1.45;
+      }
+      .bank-counter .bank-num {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.5rem; font-weight: 800; color: var(--green); line-height: 1;
+      }
+      .picker { margin: 0 0 22px; }
+      .picker h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; }
+      .picker .picker-sub { margin: 0 0 12px; color: var(--muted); line-height: 1.5; font-size: 0.97rem; }
+      .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .cat-btn {
+        text-align: left; background: var(--card); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 16px;
+        padding: 13px 15px; min-height: 64px; line-height: 1.35;
+        display: grid; gap: 6px; align-content: start;
+        transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      }
+      .cat-btn:hover:not(:disabled) { border-color: var(--gold); }
+      .cat-btn.selected { border-color: var(--green); background: var(--good-soft); }
+      @media (prefers-color-scheme: dark) {
+        .cat-btn.selected { border-color: #2e7d57; }
+      }
+      .cat-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+      .cat-btn .cat-name { font-weight: 800; font-size: 0.99rem; display: flex; gap: 8px; align-items: flex-start; }
+      .cat-btn .cat-check {
+        flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px;
+        border: 2px solid var(--line); display: grid; place-items: center;
+        color: #fdf8ea; background: var(--card-soft); margin-top: 1px;
+      }
+      .cat-btn.selected .cat-check { background: #1f5c40; border-color: #1f5c40; }
+      .cat-btn .cat-meta { color: var(--muted); font-weight: 700; font-size: 0.88rem; }
+      .cat-bar { height: 7px; border-radius: 999px; background: var(--card-soft); border: 1px solid var(--line); overflow: hidden; }
+      .cat-bar > div { height: 100%; background: linear-gradient(90deg, #c9972f, #e5bd5e); border-radius: 999px; }
+      .count-row { display: flex; flex-wrap: wrap; gap: 9px; }
+      .count-btn {
+        border: 2px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 10px 22px; font-weight: 800; font-size: 1.02rem;
+        min-height: 48px; min-width: 68px;
+        transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+      }
+      .count-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-soft); }
+      .count-btn.selected { background: #17402e; border-color: #17402e; color: #fdf8ea; }
+      .count-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+      .picker-note { color: var(--muted); font-weight: 700; margin: 11px 2px 0; line-height: 1.5; }
+      .picker-note.warn { color: var(--burgundy); }
+      .setup-summary {
+        border: 1px solid var(--line); background: var(--card-soft);
+        border-radius: 16px; padding: 14px 16px; line-height: 1.55;
+        margin-bottom: 20px; font-weight: 600;
+      }
+      .setup-summary b { font-weight: 800; }
+      .history li { flex-wrap: wrap; }
+      .history .hist-cats { flex: 1 1 100%; font-size: 0.9rem; }
+      .dots span { width: 23px; height: 23px; font-size: 0.68rem; }
+      @media (max-width: 560px) {
+        .cat-grid { grid-template-columns: 1fr; }
+      }
       @media (max-width: 480px) {
         .stats { gap: 8px; }
         .stat { padding: 13px 4px 11px; }
@@ -643,15 +705,15 @@
       // Correct answers and Bible references are shared with the Swedish list.
       var QUESTIONS_ZO_TEXT = [
         { q: "Jesu koi khua ah suak ahi hiam?", options: ["Nasaret", "Jerusalem", "Betlehem"], ref: "Luka 2:4–7", note: "Maria leh Josef Betlehem, David khua ah pai uh a, tua munah Jesu suak hi." },
-        { q: "Maria in Jesu a nu a suah ding thu a gen vansawltak kua ahi hiam?", options: ["Gabriel", "Mikael", "Rafael"], ref: "Luka 1:26–38", note: "Vansawltak Gabriel Nasaret ah Maria kiangah kisawl a, tua thu a gen hi." },
+        { q: "Maria in Jesu a nu a suah ding thu a gen vantungmi kua ahi hiam?", options: ["Gabriel", "Mikael", "Rafael"], ref: "Luka 1:26–38", note: "Vantungmi Gabriel Nasaret ah Maria kiangah kisawl a, tua thu a gen hi." },
         { q: "Banghangin Maria leh Josef Betlehem ah pai uh ahi hiam?", options: ["Min khumna (mi simna) hang", "A behte veh dingin", "Herodes kiang pan tai dingin"], ref: "Luka 2:1–5", note: "Mi khempeuh amau khua ah min khum ding uh a, Josef pen David suan hi." },
         { q: "Jesu a suah khit ciangin koi ah kisial ahi hiam?", options: ["Lupna tungah", "Bawm sungah", "Gankuang sungah"], ref: "Luka 2:7", note: "Zinbuk sungah mun om lo ahi manin Maria in gankuang sungah a sial hi." },
         { q: "Jesu suahna thu a za masa pen kua te ahi uh hiam?", options: ["Tuucingte", "Siampite", "Galkapte"], ref: "Luka 2:8–14", note: "Zan in a tuuhonte a cing tuucingte in lungdamna thu a za masa uh hi." },
-        { q: "Tuucingte kiangah bang lim kipia ahi hiam?", options: ["Biakinn sungah vansawltak khat", "Puan a kituam, gankuang sunga a lum naungek thak khat", "Inn khat tungah aksi khat"], ref: "Luka 2:12", note: "Lim pen gankuang sunga naungek hi a, tua in tuucingte in amah a theih nading uh hi." },
-        { q: "Immanuel cih min khiatna bang ahi hiam?", options: ["Topa pen Kumpipa hi", "Pathian eite tawh om hi", "Nopsakna Kumpipa"], ref: "Matthai 1:23", note: "Immanuel cih pen ”Pathian eite tawh om hi” cihna hi." },
+        { q: "Tuucingte kiangah bang lim kipia ahi hiam?", options: ["Biakinn sungah vantungmi khat", "Puan a kituam, gankuang sunga a lum naungek thak khat", "Inn khat tungah aksi khat"], ref: "Luka 2:12", note: "Lim pen gankuang sunga naungek hi a, tua in tuucingte in amah a theih nading uh hi." },
+        { q: "Immanuel cih min khiatna bang ahi hiam?", options: ["Topa pen Kumpipa hi", "Pasian eite tawh om hi", "Nopsakna Kumpipa"], ref: "Matthai 1:23", note: "Immanuel cih pen ”Pasian eite tawh om hi” cihna hi." },
         { q: "Nungak siangtho in tapa nei ding a, a min Immanuel kici ding ci a gen kamsang kua ahi hiam?", options: ["Jesaja", "Jeremia", "Hesekiel"], ref: "Jesaja 7:14", note: "Tua thugenna pen Jesaja laibu sungah om a, Jesu suah ma kum za tampi lai a kigen hi." },
         { q: "Mipilte (aksi en mite) koi pan hong pai uh ahi hiam?", options: ["Rom", "Egypt gam", "Nisuahna lam"], ref: "Matthai 2:1", note: "Matthai in nisuahna lam pan hong pai uh ci a, gam min taktak gen lo hi." },
-        { q: "Bang in mipilte Jesu kiangah makaih ahi hiam?", options: ["Mang khat", "Lampiah vansawltak khat", "Aksi khat"], ref: "Matthai 2:2, 9", note: "Ama aksi hong suak a mu uh a, Betlehem dong a zui uh hi." },
+        { q: "Bang in mipilte Jesu kiangah makaih ahi hiam?", options: ["Mang khat", "Lampiah vantungmi khat", "Aksi khat"], ref: "Matthai 2:2, 9", note: "Ama aksi hong suak a mu uh a, Betlehem dong a zui uh hi." },
         { q: "Mipilte in Jesu kiangah bang letsong pia uh ahi hiam?", options: ["Kham, paknamtui leh myrrh", "Ngum, anlum leh lenggahzu", "Sathau, khuai-zu leh tuumul puan"], ref: "Matthai 2:11", note: "Letsong thum kigen hi: kham, paknamtui leh myrrh." },
         { q: "Lai Siangtho ah mipilte bangzah ahi uh hiam?", options: ["Thum", "Lai Siangtho in a zah gen lo hi", "Sawm le nih"], ref: "Matthai 2:1–12", note: "Letsong thum kigen a, ahih hangin mipilte a zah kigen ngei lo hi." },
         { q: "Jesu a suah lai-in Judea gamah kua kumpipa ahi hiam?", options: ["Pilatus", "Herodes", "Augustus"], ref: "Matthai 2:1", note: "Kumpipa Herodes in Judea uk a, a suak thak kumpipa thu a zak ciangin lunghimawh hi." },
@@ -660,31 +722,179 @@
         { q: "Johannes Tuiphum Pa nu, Maria beh kua ahi hiam?", options: ["Anna", "Marta", "Elisabet"], ref: "Luka 1:36, 57", note: "Elisabet pen Maria beh hi a, Johannes Tuiphum Pa nu suak hi." },
         { q: "Min khumna thu a pia Caesar kua ahi hiam?", options: ["Augustus", "Tiberius", "Nero"], ref: "Luka 2:1", note: "Caesar Augustus in leitung buppi min khum dingin thu pia hi." },
         { q: "Jesu koi khua ah khanglian ahi hiam?", options: ["Betlehem", "Nasaret", "Kapernaum"], ref: "Matthai 2:23", note: "Inkuan Galilee gam Nasaret ah teng uh a, tua munah Jesu khanglian hi." },
-        { q: "Tuucingte leh gankuang thu a gen Lungdamna Thu kua ahi hiam?", options: ["Matthai", "Marka", "Luka"], ref: "Luka 2", note: "Luka in tuucingte, vansawltakte lasakna leh gankuang thu gen hi." },
+        { q: "Tuucingte leh gankuang thu a gen Lungdamna Thu kua ahi hiam?", options: ["Matthai", "Marka", "Luka"], ref: "Luka 2", note: "Luka in tuucingte, vantungmite lasakna leh gankuang thu gen hi." },
         { q: "Mipilte leh Egypt gam a tai thu a gen Lungdamna Thu kua ahi hiam?", options: ["Luka", "Matthai", "Johan"], ref: "Matthai 2", note: "Matthai in aksi, letsongte leh Egypt gam a tai thu gen hi." }
       ];
 
-      var QUESTIONS_ZO = QUESTIONS.map(function (q, i) {
-        var zo = QUESTIONS_ZO_TEXT[i];
-        return { q: zo.q, options: zo.options, correct: q.correct, ref: zo.ref, note: zo.note };
+      // 30 additional questions completing category 1 (Jul och Jesu födelse)
+      // to 50. IDs jul-21..jul-50. Zopau below is a draft for user review.
+      var QUESTIONS_NEW = [
+        { q: "Vem var Marias man?", options: ["Josef", "Sakarias", "Herodes"], correct: 0, ref: "Matt 1:18–21", note: "Josef var förlovad med Maria och tog henne till sig som hustru." },
+        { q: "Varför skulle barnet heta Jesus, enligt ängeln till Josef?", options: ["Han skulle bli kung över Rom", "Han skulle frälsa sitt folk från deras synder", "Han skulle bygga ett nytt tempel"], correct: 1, ref: "Matt 1:21", note: "Namnet Jesus hänger samman med att han frälser sitt folk från synderna." },
+        { q: "Hur hade barnet i Maria blivit till, enligt ängeln i Josefs dröm?", options: ["Genom en annan man", "Genom en ängel", "Genom den helige Ande"], correct: 2, ref: "Matt 1:20", note: "Ängeln sade att barnet hade blivit till genom den helige Ande." },
+        { q: "Vad gjorde prästen Sakarias i templet när ängeln visade sig för honom?", options: ["Han tände rökelse", "Han räknade templets pengar", "Han vaktade templets port"], correct: 0, ref: "Luk 1:8–11", note: "Sakarias hade valts ut att gå in i Herrens tempel och tända rökelse." },
+        { q: "Varför blev Sakarias stum efter mötet med ängeln Gabriel?", options: ["Han bad för högt", "Han trodde inte på ängelns ord", "Han rörde vid altaret"], correct: 1, ref: "Luk 1:18–20", note: "Gabriel sade att Sakarias skulle bli stum eftersom han inte trodde budskapet." },
+        { q: "Hur meddelade Sakarias att hans son skulle heta Johannes?", options: ["Han viskade det till Elisabet", "Han nickade åt prästen", "Han skrev det på en tavla"], correct: 2, ref: "Luk 1:62–64", note: "Sakarias bad om en skrivtavla och skrev: ”Hans namn är Johannes.”" },
+        { q: "Hur länge stannade Maria hos Elisabet?", options: ["Ungefär en månad", "Ungefär tre månader", "Ungefär ett år"], correct: 1, ref: "Luk 1:56", note: "Maria stannade hos Elisabet i omkring tre månader och återvände sedan hem." },
+        { q: "Vad hände med barnet i Elisabets mage när Maria hälsade på henne?", options: ["Barnet rörde sig (spratt till) i magen", "Elisabet föll omkull", "Sakarias började tala igen"], correct: 0, ref: "Luk 1:41–44", note: "När Elisabet hörde Marias hälsning spratt barnet till i hennes mage." },
+        { q: "Hur börjar Marias lovsång?", options: ["”Jag ska resa till Betlehem”", "”Mitt barn ska bli kung”", "”Min själ prisar Herren”"], correct: 2, ref: "Luk 1:46–47", note: "Marias lovsång, Magnificat, börjar med att hennes själ prisar Herren." },
+        { q: "Vem var ståthållare i Syrien vid den första skattskrivningen, enligt Lukas?", options: ["Pilatus", "Quirinius", "Herodes Antipas"], correct: 1, ref: "Luk 2:2", note: "Lukas nämner Quirinius som ståthållare i Syrien vid skattskrivningen." },
+        { q: "Vad gjorde herdarna efter att de hade sett barnet i krubban?", options: ["De stannade kvar i Betlehem", "De gick till templet i Jerusalem", "De återvände och prisade Gud"], correct: 2, ref: "Luk 2:20", note: "Herdarna vände tillbaka och prisade Gud för allt de hade hört och sett." },
+        { q: "Vad gjorde Maria med allt som herdarna berättade?", options: ["Hon glömde det snart", "Hon bevarade det och begrundade det i sitt hjärta", "Hon berättade det för Herodes"], correct: 1, ref: "Luk 2:19", note: "Maria bevarade orden och begrundade dem i sitt hjärta." },
+        { q: "På vilken dag omskars Jesus och fick sitt namn?", options: ["På den åttonde dagen", "På den tredje dagen", "På den fyrtionde dagen"], correct: 0, ref: "Luk 2:21", note: "När åtta dagar hade gått omskars han och fick namnet Jesus." },
+        { q: "Vilket offer bar Maria och Josef fram när Jesus skulle frambäras i templet?", options: ["Ett lamm och en kalv", "Ett par turturduvor eller två unga duvor", "Guld och rökelse"], correct: 1, ref: "Luk 2:22–24", note: "Offret var ett par turturduvor eller två unga duvor, de fattigas offer." },
+        { q: "Vad hade den helige Ande lovat Simeon?", options: ["Att han skulle se templet färdigbyggt", "Att han skulle få en son på gamla dagar", "Att han inte skulle dö förrän han sett Herrens Messias"], correct: 2, ref: "Luk 2:25–27", note: "Simeon hade fått löftet att inte dö förrän han sett Herrens Messias." },
+        { q: "Till vilken stam hörde profetissan Anna?", options: ["Juda stam", "Benjamins stam", "Ashers stam"], correct: 2, ref: "Luk 2:36", note: "Anna var dotter till Fanuel av Ashers stam." },
+        { q: "Till vilken stad kom stjärntydarna först och frågade efter den nyfödde kungen?", options: ["Jerusalem", "Nasaret", "En stad i Egypten"], correct: 0, ref: "Matt 2:1–2", note: "Stjärntydarna kom till Jerusalem och frågade var judarnas nyfödde kung fanns." },
+        { q: "Vilka kallade Herodes till sig för att fråga var Messias skulle födas?", options: ["Soldaterna och vakterna", "Översteprästerna och de skriftlärda", "Herdarna från Betlehem"], correct: 1, ref: "Matt 2:4–6", note: "Herodes samlade översteprästerna och de skriftlärda, som svarade: Betlehem." },
+        { q: "Vilken ort nämner profeten Mika som platsen där härskaren skulle födas?", options: ["Nasaret i Galileen", "Hebron i Juda", "Betlehem Efrata"], correct: 2, ref: "Mika 5:2", note: "Mika talar om Betlehem Efrata, liten bland Judas släkter." },
+        { q: "Hur gamla var pojkarna som Herodes lät döda i Betlehem med omnejd?", options: ["Upp till sex månader", "Upp till ett år", "Upp till två år"], correct: 2, ref: "Matt 2:16", note: "Herodes lät döda alla pojkar i Betlehem med omnejd som var två år eller yngre." },
+        { q: "Vilken moder gråter över sina barn i profetian som Matteus citerar efter barnamorden?", options: ["Rakel", "Sara", "Rebecka"], correct: 0, ref: "Matt 2:17–18", note: "Matteus citerar Jeremia: Rakel gråter över sina barn." },
+        { q: "Hos vilken profet står orden ”Från Egypten kallade jag min son”?", options: ["Jesaja", "Hosea", "Amos"], correct: 1, ref: "Matt 2:15; Hos 11:1", note: "Orden står hos profeten Hosea och citeras av Matteus." },
+        { q: "Varför bosatte sig Josef inte i Judeen när familjen återvände från Egypten?", options: ["Pilatus hade förbjudit det", "Betlehem var förstört", "Archelaus regerade i Judeen efter sin far Herodes"], correct: 2, ref: "Matt 2:22", note: "Josef blev rädd när han hörde att Archelaus regerade i Judeen, och drog sig undan till Galileen." },
+        { q: "Hur gammal var Jesus när han stannade kvar i templet i Jerusalem vid påskhögtiden?", options: ["Sju år", "Tolv år", "Arton år"], correct: 1, ref: "Luk 2:41–46", note: "Jesus var tolv år när familjen gick upp till Jerusalem vid påskhögtiden." },
+        { q: "Efter hur många dagar fann Maria och Josef Jesus i templet?", options: ["Efter tre dagar", "Efter en dag", "Efter sju dagar"], correct: 0, ref: "Luk 2:46", note: "Efter tre dagar fann de honom i templet bland lärarna." },
+        { q: "Vad svarade den tolvårige Jesus när Maria frågade varför han stannat kvar?", options: ["Att han arbetade i templet", "Att han måste vara i sin Faders hus", "Att han besökte släktingar"], correct: 1, ref: "Luk 2:49", note: "Jesus sade att han måste vara i sin Faders hus." },
+        { q: "Hur växte Jesus upp, enligt Lukas sista ord om hans barndom?", options: ["I rikedom och makt", "I styrka och mod", "I vishet och växt, med välbehag hos Gud och människor"], correct: 2, ref: "Luk 2:52", note: "Jesus växte i vishet och ålder och vann välbehag hos Gud och människor." },
+        { q: "Vad säger Johannes evangelium att Ordet blev?", options: ["En ängel bland människor", "Människa (kött) och bodde bland oss", "En stjärna över Betlehem"], correct: 1, ref: "Joh 1:14", note: "”Ordet blev människa och bodde bland oss”, skriver Johannes." },
+        { q: "Vilka namn ger Jesaja barnet som ska födas?", options: ["Herde, Präst och Profet", "Underbar Rådgivare, Mäktig Gud, Evig Fader, Fridsfurste", "Kung, Domare och Frälsare"], correct: 1, ref: "Jes 9:6", note: "Jesaja kallar barnet Underbar Rådgivare, Mäktig Gud, Evig Fader, Fridsfurste." },
+        { q: "Vem profeterade: ”En stjärna träder fram ur Jakob”?", options: ["Mose", "Bileam", "Samuel"], correct: 1, ref: "4 Mos 24:17", note: "Profetian om stjärnan ur Jakob uttalades av Bileam." }
+      ];
+
+      // Zopau (Tedim) draft for the 30 new questions, same order.
+      // Awaiting the user's review/correction before GitHub publishing.
+      var QUESTIONS_NEW_ZO_TEXT = [
+        { q: "Maria pasal kua ahi hiam?", options: ["Josef", "Sakarias", "Herodes"], ref: "Matthai 1:18–21", note: "Josef pen Maria tawh kiciam khin a, a zi dingin a la hi." },
+        { q: "Vantungmi in Josef kiangah, naungek min banghangin Jesu kici ding ci ahi hiam?", options: ["Rom kumpipa a suah ding hang", "A mite amau mawhna pan a hotkhiat ding hang", "Biakinn thak a lam ding hang"], ref: "Matthai 1:21", note: "Jesu cih min pen a mite mawhna pan hotkhiatna tawh kisai hi." },
+        { q: "Josef mang sungah vantungmi genna bangin, Maria sunga naungek bangci-in om ahi hiam?", options: ["Pasal dang hang", "Vantungmi hang", "Kha Siangtho hang"], ref: "Matthai 1:20", note: "Vantungmi in naungek pen Kha Siangtho hang om hi, ci hi." },
+        { q: "Siampi Sakarias biakinn sungah bang a bawl lai-in vantungmi kilang ahi hiam?", options: ["Paknamtui a hal lai hi", "Biakinn sum a sim lai hi", "Biakinn kongpi a cing lai hi"], ref: "Luka 1:8–11", note: "Sakarias pen Topa biakinn sung lutin paknamtui hal dingin kiteel hi." },
+        { q: "Vantungmi Gabriel tawh a kimuh khit ciangin Sakarias banghangin pau thei lo ahi hiam?", options: ["A thungetna a ging lua hang", "Vantungmi thugen a up loh hang", "Biakna tau a lawng hang"], ref: "Luka 1:18–20", note: "Gabriel in, a thugen na up loh hang pau thei lo ding na hi, ci hi." },
+        { q: "A tapa min Johannes hi ding cih Sakarias in bangci-in theisak ahi hiam?", options: ["Elisabet kiangah a huih hi", "Siampi lamah a lu a pei hi", "Phekbawm tungah a gelh hi"], ref: "Luka 1:62–64", note: "Sakarias in gelhna phekbawm ngen a, ”A min Johannes hi” ci-in gelh hi." },
+        { q: "Maria in Elisabet kiangah bangzah sawt om ahi hiam?", options: ["Kha khat bang", "Kha thum bang", "Kum khat bang"], ref: "Luka 1:56", note: "Maria pen Elisabet kiangah kha thum bang om a, tua khit ciangin a ciah hi." },
+        { q: "Maria in a hopih ciangin Elisabet gil sunga naungek bang piang ahi hiam?", options: ["Naungek gil sungah a tom hi", "Elisabet a puk hi", "Sakarias pau thei kik hi"], ref: "Luka 1:41–44", note: "Elisabet in Maria hopihna a zak ciangin naungek a gil sungah tom hi." },
+        { q: "Maria phatna la bangci-in kipan ahi hiam?", options: ["”Betlehem ah ka pai ding hi”", "”Ka tapa kumpipa suak ding hi”", "”Ka kha in Topa phat hi”"], ref: "Luka 1:46–47", note: "Maria phatna la pen a kha in Topa a phatna tawh kipan hi." },
+        { q: "Luka genna bangin, min khumna masa lai-in Syria gam ukpa kua ahi hiam?", options: ["Pilatus", "Quirinius", "Herodes Antipas"], ref: "Luka 2:2", note: "Luka in min khumna lai-in Syria ukpa Quirinius hi ci-in gen hi." },
+        { q: "Tuucingte in gankuang sunga naungek a muh khit uh ciangin bang bawl uh ahi hiam?", options: ["Betlehem ah om lai uh hi", "Jerusalem biakinn ah pai uh hi", "Ciah kik uh a, Pasian phat uh hi"], ref: "Luka 2:20", note: "Tuucingte ciah kik uh a, a zak leh a muh khempeuh hang Pasian phat uh hi." },
+        { q: "Tuucingte thugen khempeuh Maria in bangci-in kem ahi hiam?", options: ["Saang lo-in a mangngilh pah hi", "A lungsim sungah kem a, a ngaihsun hi", "Herodes kiangah a gen hi"], ref: "Luka 2:19", note: "Maria in tua thute a lungsim sungah kem a, ngaihsun hi." },
+        { q: "Jesu bang ni-in vun-atna ngah a, a min kipia ahi hiam?", options: ["Ni giatna ni-in", "Ni thumna ni-in", "Ni sawmli na ni-in"], ref: "Luka 2:21", note: "Ni giat a cin ciangin vun-atna ngah a, a min Jesu kipia hi." },
+        { q: "Jesu biakinn ah a piak uh ciangin Maria leh Josef in bang biakpiakna pia uh ahi hiam?", options: ["Tuuno khat leh bawngno khat", "Vakhu nih ahih kei leh vakhu no nih", "Kham leh paknamtui"], ref: "Luka 2:22–24", note: "Biakpiakna pen vakhu nih hi a, mizawngte biakpiakna hi." },
+        { q: "Kha Siangtho in Simeon kiangah bang kamciam pia ahi hiam?", options: ["Biakinn a kizo a muh ding", "A tek ciangin tapa a neih ding", "Topa Messiah a muh mateng a sih loh ding"], ref: "Luka 2:25–27", note: "Simeon in Topa Messiah a muh mateng si lo ding cih kamciam ngah hi." },
+        { q: "Kamsangnu Anna pen koi beh ahi hiam?", options: ["Juda beh", "Benjamin beh", "Asher beh"], ref: "Luka 2:36", note: "Anna pen Asher beh, Fanuel tanu hi." },
+        { q: "Mipilte in a suak thak kumpipa a zon nadingun a masa-in koi khua ah pai uh ahi hiam?", options: ["Jerusalem", "Nasaret", "Egypt gam khua khat"], ref: "Matthai 2:1–2", note: "Mipilte Jerusalem ah pai uh a, Judah mite kumpipa a suak thak koi ah om ahi hiam ci-in dong uh hi." },
+        { q: "Messiah koi ah suak ding cih a dot nadingin Herodes in kua te sam ahi hiam?", options: ["Galkapte leh cingte", "Siampi liante leh laitheite", "Betlehem tuucingte"], ref: "Matthai 2:4–6", note: "Herodes in siampi liante leh laitheite sam a, amau in Betlehem ci-in dawng uh hi." },
+        { q: "Kamsang Mika in ukpa a suah nading mun bang ci-in gen ahi hiam?", options: ["Galilee gam Nasaret", "Juda gam Hebron", "Betlehem Efrata"], ref: "Mika 5:2", note: "Mika in Judah behte lakah a neu Betlehem Efrata thu gen hi." },
+        { q: "Betlehem leh a kim a pamah Herodes in a thah pasal naupangte bangzah a upa uh ahi hiam?", options: ["Kha guk dong", "Kum khat dong", "Kum nih dong"], ref: "Matthai 2:16", note: "Herodes in Betlehem leh a kim a pamah kum nih leh a nuai pasal naupang khempeuh that hi." },
+        { q: "Naupang thahna khit ciangin Matthai in a lak kamsangna sungah a tate hang a kap nu kua ahi hiam?", options: ["Rakel", "Sara", "Rebecka"], ref: "Matthai 2:17–18", note: "Matthai in Jeremia thugen la a: Rakel a tate hang kap hi." },
+        { q: "”Egypt gam pan ka tapa ka sam hi” cih thu koi kamsang laibu sungah om ahi hiam?", options: ["Jesaja", "Hosea", "Amos"], ref: "Matthai 2:15; Hosea 11:1", note: "Tua thu kamsang Hosea laibu sungah om a, Matthai in la hi." },
+        { q: "Egypt gam pan a ciah kik uh ciangin Josef banghangin Judea gamah teng lo ahi hiam?", options: ["Pilatus in a kham hang", "Betlehem a kisuksiat hang", "A pa Herodes khit ciangin Archelaus in Judea a uk hang"], ref: "Matthai 2:22", note: "Archelaus in Judea uk cih a zak ciangin Josef lau a, Galilee lamah pai hi." },
+        { q: "Paisan Pawi lai-in Jerusalem biakinn sungah Jesu a om lai-in bangzah a upa ahi hiam?", options: ["Kum sagih", "Kum sawm le nih", "Kum sawm le giat"], ref: "Luka 2:41–46", note: "Paisan Pawi ah Jerusalem a pai uh ciangin Jesu kum sawm le nih upa hi." },
+        { q: "Ni bangzah khit ciangin Maria leh Josef in biakinn sungah Jesu mu uh ahi hiam?", options: ["Ni thum khit ciangin", "Ni khat khit ciangin", "Ni sagih khit ciangin"], ref: "Luka 2:46", note: "Ni thum khit ciangin biakinn sung, hilhte lakah Jesu mu uh hi." },
+        { q: "Banghangin om lai na hi hiam ci-a Maria dotna, kum sawm le nih Jesu in bangci-in dawng ahi hiam?", options: ["Biakinn sungah na a sep hang", "A Pa inn sungah a om ding kisam hang", "A behte a veh hang"], ref: "Luka 2:49", note: "Jesu in a Pa inn sungah om ding kisam hi ci-in dawng hi." },
+        { q: "A naupang lai thu a tawpna-ah Luka genna bangin Jesu bangci-in khanglian ahi hiam?", options: ["Hauhna leh vangliatna sungah", "Hatna leh hangsan na sungah", "Pilna leh khanglian na sungah, Pasian leh mite mai-ah maipha ngah in"], ref: "Luka 2:52", note: "Jesu pilna leh khanglian na sungah khang a, Pasian leh mite mai-ah maipha ngah hi." },
+        { q: "Thu pen bang suak hi ci-in Johan Lungdamna Thu in gen ahi hiam?", options: ["Mite lakah vantungmi suak hi", "Mi (sa) suak a, eite lakah teng hi", "Betlehem tungah aksi suak hi"], ref: "Johan 1:14", note: "Johan in, Thu pen mi suak a, eite lakah teng hi, ci-in gelh hi." },
+        { q: "A suak ding naungek min dingin Jesaja in bang minte pia ahi hiam?", options: ["Tuucing, Siampi leh Kamsang", "Lamdang Thu Kuppa, Vanglian Pasian, Tawntung Pa, Nopsakna Kumpipa", "Kumpipa, Thukhenpa leh Hong Pa"], ref: "Jesaja 9:6", note: "Jesaja in naungek pen Lamdang Thu Kuppa, Vanglian Pasian, Tawntung Pa, Nopsakna Kumpipa ci hi." },
+        { q: "”Jakob pan aksi khat hong suak ding hi” ci-in kua in kamsang gen ahi hiam?", options: ["Mose", "Bileam", "Samuel"], ref: "Min 24:17", note: "Jakob pan aksi suak ding cih kamsangna Bileam in gen hi." }
+      ];
+
+      // ---------- Categories & question bank ----------
+      // Goal: 10 categories x 50 questions = at least 500. Categories are
+      // filled one at a time; empty categories show as "coming soon".
+      // Zopau category names are drafts for the user's review.
+      var CATEGORIES = [
+        { id: "jul", sv: "Jul och Jesu födelse", zo: "Lungdam Bawl leh Jesu Suahna" },
+        { id: "gt", sv: "Gamla testamentets berättelser", zo: "Thukhun Lui Thute" },
+        { id: "jesu-liv", sv: "Jesu liv och underverk", zo: "Jesu Nuntakna leh Lamdang Bawlnate" },
+        { id: "liknelser", sv: "Liknelser och Jesu undervisning", zo: "Gentehna leh Jesu Hilhnate" },
+        { id: "pask", sv: "Påsk, korset och uppståndelsen", zo: "Paisan, Singlamteh leh Thawhkikna" },
+        { id: "apostlarna", sv: "Apostlarna och den första kyrkan", zo: "Sawltakte leh Pawlpi Masate" },
+        { id: "profeter", sv: "Profeter, Psaltaren och vishetsböckerna", zo: "Kamsangte, Phatna Late leh Pilna Laibute" },
+        { id: "personer", sv: "Personer i Bibeln", zo: "Lai Siangtho sunga Mite" },
+        { id: "platser", sv: "Platser och händelser", zo: "Munte leh Thupiangte" },
+        { id: "allman", sv: "Allmän bibelkunskap", zo: "Lai Siangtho Theihna Tangpi" }
+      ];
+      var CATEGORY_GOAL = 50;
+      var BANK_GOAL = 500;
+      var COUNT_CHOICES = [5, 10, 20, 30, 50];
+
+      // Stable IDs: jul-01..jul-20 are the original Christmas questions
+      // (wording unchanged), jul-21..jul-50 the new ones.
+      var QUESTION_BANK = [];
+      QUESTIONS.forEach(function (q, i) {
+        QUESTION_BANK.push({
+          id: "jul-" + (i + 1 < 10 ? "0" : "") + (i + 1),
+          cat: "jul",
+          correct: q.correct,
+          sv: { q: q.q, options: q.options, ref: q.ref, note: q.note },
+          zo: QUESTIONS_ZO_TEXT[i]
+        });
       });
+      QUESTIONS_NEW.forEach(function (q, i) {
+        QUESTION_BANK.push({
+          id: "jul-" + (i + 21),
+          cat: "jul",
+          correct: q.correct,
+          sv: { q: q.q, options: q.options, ref: q.ref, note: q.note },
+          zo: QUESTIONS_NEW_ZO_TEXT[i]
+        });
+      });
+      var QUESTION_BY_ID = {};
+      QUESTION_BANK.forEach(function (entry) { QUESTION_BY_ID[entry.id] = entry; });
+      // Legacy sessions (created before categories) used the original 20.
+      var LEGACY_QUESTION_IDS = QUESTION_BANK.slice(0, 20).map(function (e) { return e.id; });
+
+      function categoryCount(catId) {
+        return QUESTION_BANK.filter(function (e) { return e.cat === catId; }).length;
+      }
+      function categoryName(catId, lang) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].id === catId) return CATEGORIES[i][lang === "zo" ? "zo" : "sv"];
+        }
+        return catId;
+      }
+      function poolFor(catIds) {
+        return QUESTION_BANK.filter(function (e) { return catIds.indexOf(e.cat) !== -1; });
+      }
+      function drawQuestionIds(catIds, count) {
+        var pool = poolFor(catIds).map(function (e) { return e.id; });
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        return pool.slice(0, Math.min(count, pool.length));
+      }
+      function localizedQuestion(entry, lang) {
+        var text = entry[lang === "zo" ? "zo" : "sv"];
+        return {
+          id: entry.id, cat: entry.cat, correct: entry.correct,
+          q: text.q, options: text.options, ref: text.ref, note: text.note
+        };
+      }
+      function validQuestionIds(ids) {
+        if (!Array.isArray(ids) || !ids.length) return null;
+        var seen = {};
+        for (var i = 0; i < ids.length; i++) {
+          if (!QUESTION_BY_ID[ids[i]] || seen[ids[i]]) return null;
+          seen[ids[i]] = true;
+        }
+        return ids.slice();
+      }
 
       var STRINGS = {
         sv: {
           docTitle: "Julquiz från Bibeln",
           heroTitle: "Julquiz från Bibeln",
-          heroSub: "20 frågor om Jesu födelse",
+          heroSub: function (n) { return "Frågebank med " + n + " frågor – växer mot 500"; },
           heroAlt: "Illustration av Betlehem på natten, med en lysande stjärna över stallet där Jesus föddes",
           langLabel: "Välj språk",
-          startHeading: "Vad minns du från julberättelsen?",
+          startHeading: "Vad minns du från Bibeln?",
           startHeadingResume: "Du har ett påbörjat quiz",
-          lead: "Följ stjärnan till Betlehem och svara på 20 frågor från Matteus, Lukas och profeten Jesaja. Facit med bibelhänvisningar får du när alla frågor är besvarade.",
-          resume: function (n) {
-            return "Du har besvarat " + n + " av 20 frågor. De svaren är låsta och sparade på den här enheten – fortsätt där du slutade.";
+          lead: "Välj kategorier och hur många frågor du vill svara på. Frågorna slumpas ur frågebanken, och facit med bibelhänvisningar får du när alla frågor är besvarade.",
+          resume: function (n, total) {
+            return "Du har besvarat " + n + " av " + total + " frågor. De svaren är låsta och sparade på den här enheten – fortsätt där du slutade.";
           },
           rules: [
-            ["20 frågor, tre svarsalternativ.", " En fråga i taget, i lugn och ro."],
-            ["Svaret låses direkt.", " Har du svarat en gång går valet inte att ändra förrän alla 20 frågor har besvarats."],
+            ["Välj kategorier och antal frågor.", " 5, 10, 20, 30 eller 50 frågor med tre svarsalternativ, en fråga i taget."],
+            ["Svaret låses direkt.", " Har du svarat en gång går valet inte att ändra förrän alla frågor har besvarats."],
             ["Poängen sparas på din enhet.", " Bästa och senaste resultat finns kvar nästa gång du öppnar quizet."]
           ],
           startBtn: "Starta quizet",
@@ -695,33 +905,35 @@
           gamesLabel: function (n) { return n === 1 ? "Spelad omgång" : "Spelade omgångar"; },
           savedLine: "Poängen är sparad på den här enheten.",
           historyHeading: "Senaste omgångarna",
-          historyScore: function (s) { return s + " / 20 poäng"; },
+          historyScore: function (s, total) { return s + " / " + total + " poäng"; },
           qrHeading: "Dela quizet med QR-kod",
           qrText: "Skanna koden med mobilkameran för att öppna quizet – perfekt att visa upp för familj, vänner eller församlingen.",
           qrAlt: "QR-kod som leder till laisiangtho-quiz.github.io",
-          questionOf: function (n) { return "Fråga " + n + " av 20"; },
+          questionOf: function (n, total) { return "Fråga " + n + " av " + total; },
           lockedNote: function (n) { return n + " besvarade · svaren låses direkt"; },
-          progressLabel: function (n) { return n + " av 20 frågor besvarade"; },
+          progressLabel: function (n, total) { return n + " av " + total + " frågor besvarade"; },
           lockedTag: "Låst",
-          quizHint: "Tryck på ett svar för att låsa det – det går inte att ändra förrän alla 20 frågor är besvarade. Du kan också använda tangenterna 1, 2 och 3.",
-          resultHeading: "Alla 20 frågor är besvarade",
-          scoreAria: function (s) { return "Du fick " + s + " av 20 poäng"; },
+          quizHint: "Tryck på ett svar för att låsa det – det går inte att ändra förrän alla frågor är besvarade. Du kan också använda tangenterna 1, 2 och 3.",
+          resultHeading: function (total) { return "Alla " + total + " frågor är besvarade"; },
+          scoreAria: function (s, total) { return "Du fick " + s + " av " + total + " poäng"; },
           pointsLabel: "poäng",
-          resultTitle: function (s) {
-            if (s === 20) return "Full pott – alla rätt!";
-            if (s >= 17) return "Strålande!";
-            if (s >= 13) return "Mycket bra!";
-            if (s >= 9) return "Bra kämpat!";
-            if (s >= 5) return "En god början!";
+          resultTitle: function (s, total) {
+            var r = total ? s / total : 0;
+            if (s === total) return "Full pott – alla rätt!";
+            if (r >= 0.85) return "Strålande!";
+            if (r >= 0.65) return "Mycket bra!";
+            if (r >= 0.45) return "Bra kämpat!";
+            if (r >= 0.25) return "En god början!";
             return "Tack för att du spelade!";
           },
-          resultMessage: function (s) {
-            if (s === 20) return "Du kan julberättelsen utan och innan – som en herde som hittade rakt till krubban.";
-            if (s >= 17) return "Du följde stjärnan nästan hela vägen till Betlehem.";
-            if (s >= 13) return "Du har god koll på julberättelsen. Facit nedan visar de sista detaljerna.";
-            if (s >= 9) return "Hälften ungefär – läs facit nedan så sitter resten till nästa jul.";
-            if (s >= 5) return "Julberättelsen har många detaljer. Facit nedan är en fin liten läsning.";
-            return "Läs gärna facit nedan – och Lukasevangeliet kapitel 2 – och försök igen.";
+          resultMessage: function (s, total) {
+            var r = total ? s / total : 0;
+            if (s === total) return "Du kan de här berättelserna utan och innan – som en herde som hittade rakt till krubban.";
+            if (r >= 0.85) return "Du följde stjärnan nästan hela vägen till Betlehem.";
+            if (r >= 0.65) return "Du har god koll. Facit nedan visar de sista detaljerna.";
+            if (r >= 0.45) return "Ungefär hälften – läs facit nedan så sitter resten nästa gång.";
+            if (r >= 0.25) return "Berättelserna har många detaljer. Facit nedan är en fin liten läsning.";
+            return "Läs gärna facit nedan – och bibeltexterna – och försök igen.";
           },
           playAgain: "Spela igen",
           clearScores: "Rensa sparad poäng",
@@ -795,6 +1007,32 @@
           sessionEndedText: "Moderatorn har avslutat sessionen. Tack för att du spelade!",
           removedHeading: "Du har tagits bort",
           removedText: "Moderatorn har tagit bort dig från sessionen.",
+          bankCounter: function (n) { return "frågor i frågebanken just nu – målet är 500 (10 kategorier × 50)"; },
+          chooseCategories: "Välj kategorier",
+          chooseCategoriesSub: "Tryck på en kategori för att välja eller välja bort den. Nya kategorier fylls på stegvis.",
+          chooseCount: "Hur många frågor?",
+          chooseCountSub: "Frågorna slumpas utan upprepning ur de valda kategorierna.",
+          selectAll: "Välj alla tillgängliga",
+          comingSoon: "Kommer snart",
+          questionsOfGoal: function (n, goal) { return n + " av " + goal + " frågor"; },
+          poolNote: function (pool, count) {
+            return pool + (pool === 1 ? " fråga" : " frågor") + " att välja bland – quizet får " + count + (count === 1 ? " fråga" : " frågor") + ".";
+          },
+          capNote: function (pool) {
+            return "De valda kategorierna har bara " + pool + " frågor just nu, så quizet begränsas till det antalet.";
+          },
+          needCategory: "Välj minst en kategori med frågor för att kunna starta.",
+          startWithCount: function (count) { return "Starta quizet (" + count + " frågor)"; },
+          changeSetup: "Ändra kategorier och antal",
+          moderatorSetupHeading: "Moderatorläge – välj quiz",
+          moderatorSetupText: "Välj vilka kategorier och hur många frågor sessionen ska ha. Alla spelare får samma frågor i samma ordning, var och en på sitt språk.",
+          createSessionBtn: "Skapa session",
+          sessionSetupSummary: function (cats, count) {
+            return "Quizet: " + count + " frågor · " + cats;
+          },
+          yourQuizSummary: function (cats, count) {
+            return "Ditt quiz: " + count + " frågor · " + cats;
+          },
           errNotFound: "Hittade ingen session med den koden. Kontrollera koden och försök igen.",
           errFinished: "Den sessionen är redan avslutad. Be moderatorn om en ny kod.",
           errName: "Ange ett namn med 1–30 tecken.",
@@ -806,18 +1044,18 @@
         zo: {
           docTitle: "Lungdam Bawl Quiz – Lai Siangtho pan",
           heroTitle: "Lungdam Bawl Quiz",
-          heroSub: "Jesu suahna tawh kisai dotna 20",
+          heroSub: function (n) { return "Dotna " + n + " om hi – 500 dong khang ding hi"; },
           heroAlt: "Zan in Betlehem khua, Jesu suahna inn tungah aksi a taang lim",
           langLabel: "Pau tel in",
-          startHeading: "Lungdam Bawl thu bangzah thei na hiam?",
+          startHeading: "Lai Siangtho thu bangzah thei na hiam?",
           startHeadingResume: "Quiz kipan khin khat na nei hi",
-          lead: "Aksi zui-in Betlehem ah pai inla, Matthai, Luka leh kamsang Jesaja laibu pan dotna 20 dawng in. Dotna khempeuh na dawn khit ciangin Lai Siangtho mun tawh a dawnna taktak na mu ding hi.",
-          resume: function (n) {
-            return "Dotna 20 sung pan " + n + " na dawng khin hi. Tua dawnnate kikhak khin a, hih device sungah kikem hi – na tawlnga na mun pan zom in.";
+          lead: "A pawl (category) te leh dotna bangzah na dawn ding tel in. Dotnate a kituak lo-in hong pai ding a, dotna khempeuh na dawn khit ciangin Lai Siangtho mun tawh a dawnna taktak na mu ding hi.",
+          resume: function (n, total) {
+            return "Dotna " + total + " sung pan " + n + " na dawng khin hi. Tua dawnnate kikhak khin a, hih device sungah kikem hi – na tawlnga na mun pan zom in.";
           },
           rules: [
-            ["Dotna 20, dawnna tel ding thum.", " Khat khit khat, lungnop takin dawng in."],
-            ["Na dawnna khak pah hi.", " Khatvei na dawn khit ciangin dotna 20 khempeuh na dawn khit mateng na telna na khel thei kei hi."],
+            ["A pawlte leh dotna zah tel in.", " Dotna 5, 10, 20, 30 ahih kei leh 50, dawnna tel ding thum, khat khit khat."],
+            ["Na dawnna khak pah hi.", " Khatvei na dawn khit ciangin dotna khempeuh na dawn khit mateng na telna na khel thei kei hi."],
             ["Na point hih device sungah kikem hi.", " Na point hoih pen leh a nukhia pen, a zom ciangin zong om lai ding hi."]
           ],
           startBtn: "Quiz kipan in",
@@ -828,33 +1066,35 @@
           gamesLabel: function () { return "Kizomna zah"; },
           savedLine: "Point hih device sungah kikem khin hi.",
           historyHeading: "A nukhia kizomnate",
-          historyScore: function (s) { return "20 sung pan " + s + " point"; },
+          historyScore: function (s, total) { return total + " sung pan " + s + " point"; },
           qrHeading: "QR code tawh quiz hawm in",
           qrText: "Na phone camera tawh QR code scan inla quiz hong in – inkuan, lawmte leh pawlpi mite kiangah lak nadingin hoih hi.",
           qrAlt: "laisiangtho-quiz.github.io a pai QR code",
-          questionOf: function (n) { return "Dotna " + n + " / 20"; },
+          questionOf: function (n, total) { return "Dotna " + n + " / " + total; },
           lockedNote: function (n) { return n + " kidawng khin · dawnnate khak pah hi"; },
-          progressLabel: function (n) { return "Dotna 20 sung pan " + n + " kidawng khin hi"; },
+          progressLabel: function (n, total) { return "Dotna " + total + " sung pan " + n + " kidawng khin hi"; },
           lockedTag: "Kikhak",
-          quizHint: "Dawnna khat mek inla khak in – dotna 20 khempeuh na dawn khit mateng na khel thei kei hi. Keyboard a 1, 2, 3 zong na zang thei hi.",
-          resultHeading: "Dotna 20 khempeuh kidawng khin hi",
-          scoreAria: function (s) { return "20 sung pan " + s + " point na ngah hi"; },
+          quizHint: "Dawnna khat mek inla khak in – dotna khempeuh na dawn khit mateng na khel thei kei hi. Keyboard a 1, 2, 3 zong na zang thei hi.",
+          resultHeading: function (total) { return "Dotna " + total + " khempeuh kidawng khin hi"; },
+          scoreAria: function (s, total) { return total + " sung pan " + s + " point na ngah hi"; },
           pointsLabel: "point",
-          resultTitle: function (s) {
-            if (s === 20) return "A vekin man hi!";
-            if (s >= 17) return "Lamdang mahmah hi!";
-            if (s >= 13) return "Hoih mahmah hi!";
-            if (s >= 9) return "Na hanciam hoih hi!";
-            if (s >= 5) return "Kipan hoih hi!";
+          resultTitle: function (s, total) {
+            var r = total ? s / total : 0;
+            if (s === total) return "A vekin man hi!";
+            if (r >= 0.85) return "Lamdang mahmah hi!";
+            if (r >= 0.65) return "Hoih mahmah hi!";
+            if (r >= 0.45) return "Na hanciam hoih hi!";
+            if (r >= 0.25) return "Kipan hoih hi!";
             return "Na kizomna hang lungdam hi!";
           },
-          resultMessage: function (s) {
-            if (s === 20) return "Lungdam Bawl thu na thei vek hi – gankuang a mu pah tuucing bangin.";
-            if (s >= 17) return "Betlehem dong aksi na zui dektak hi.";
-            if (s >= 13) return "Lungdam Bawl thu na thei hoih hi. A nuai a dawnna taktak in a zomte hong lak hi.";
-            if (s >= 9) return "A lang bang – a nuai a dawnna taktak sim inla, a zom Lungdam Bawl ciangin na thei vek ding hi.";
-            if (s >= 5) return "Lungdam Bawl thu sungah thu tampi om hi. A nuai a dawnna taktak pen sim hoih hi.";
-            return "A nuai a dawnna taktak leh Luka bung 2 sim inla, zom kik in.";
+          resultMessage: function (s, total) {
+            var r = total ? s / total : 0;
+            if (s === total) return "Hih thute na thei vek hi – gankuang a mu pah tuucing bangin.";
+            if (r >= 0.85) return "Betlehem dong aksi na zui dektak hi.";
+            if (r >= 0.65) return "Na thei hoih hi. A nuai a dawnna taktak in a zomte hong lak hi.";
+            if (r >= 0.45) return "A lang bang – a nuai a dawnna taktak sim inla, a zom ciangin na thei vek ding hi.";
+            if (r >= 0.25) return "Thute sungah thu tampi om hi. A nuai a dawnna taktak pen sim hoih hi.";
+            return "A nuai a dawnna taktak leh Lai Siangtho sim inla, zom kik in.";
           },
           playAgain: "Kizom kik in",
           clearScores: "Point kikemte phiat in",
@@ -928,6 +1168,32 @@
           sessionEndedText: "Moderator in session tawp khin hi. Na kizomna hang lungdam hi!",
           removedHeading: "Hong pai khia khin uh hi",
           removedText: "Moderator in session pan hong pai khia khin hi.",
+          bankCounter: function (n) { return "dotna tu-in om hi – a tup pen 500 hi (pawl 10 × 50)"; },
+          chooseCategories: "A pawlte tel in",
+          chooseCategoriesSub: "Pawl khat mek inla tel in, ahih kei leh tel nawn kei in. Pawl thakte a zomzom in hong kibeh ding hi.",
+          chooseCount: "Dotna bangzah ahi hiam?",
+          chooseCountSub: "Na tel pawlte sung pan dotnate a kituak lo-in hong pai ding hi.",
+          selectAll: "A om khempeuh tel in",
+          comingSoon: "Hong pai ding hi",
+          questionsOfGoal: function (n, goal) { return "dotna " + goal + " sung pan " + n; },
+          poolNote: function (pool, count) {
+            return "Dotna " + pool + " sung pan kiteel ding a, quiz sungah dotna " + count + " om ding hi.";
+          },
+          capNote: function (pool) {
+            return "Na tel pawlte sungah dotna " + pool + " bek om ahi manin quiz pen tua zah bek hi ding hi.";
+          },
+          needCategory: "Na kipat theih nadingin dotna a om pawl khat beek tel in.",
+          startWithCount: function (count) { return "Quiz kipan in (dotna " + count + ")"; },
+          changeSetup: "Pawlte leh zah khel in",
+          moderatorSetupHeading: "Moderator hi in – quiz tel in",
+          moderatorSetupText: "Session sungah pawl bangte leh dotna bangzah om ding tel in. A kizom mite khempeuh in dotna kibang, a kizomna kibangin, amau pau ciat tawh ngah ding uh hi.",
+          createSessionBtn: "Session bawl in",
+          sessionSetupSummary: function (cats, count) {
+            return "Quiz: dotna " + count + " · " + cats;
+          },
+          yourQuizSummary: function (cats, count) {
+            return "Na quiz: dotna " + count + " · " + cats;
+          },
           errNotFound: "Tua code tawh session kimu lo hi. Code en kik inla zom kik in.",
           errFinished: "Tua session tawp khin hi. Moderator kiangah code thak ngen in.",
           errName: "Min (1–30) gelh in.",
@@ -1047,8 +1313,10 @@
         }
       }
 
-      function shuffledOptions() {
-        return QUESTIONS.map(function () {
+      function shuffledOptions(count) {
+        var list = [];
+        for (var n = 0; n < (count || 0); n++) list.push(n);
+        return list.map(function () {
           var order = [0, 1, 2];
           for (var i = order.length - 1; i > 0; i--) {
             var j = Math.floor(Math.random() * (i + 1));
@@ -1060,18 +1328,39 @@
 
       function freshState() {
         return {
-          answers: QUESTIONS.map(function () { return null; }),
+          quizIds: [],
+          quizCats: ["jul"],
+          answers: [],
           optionOrders: null,
           current: 0,
           started: false,
           finished: false,
           counted: false,
           best: null,
+          bestTotal: null,
           last: null,
+          lastTotal: null,
           games: 0,
           history: [],
-          lang: "sv"
+          lang: "sv",
+          selectedCats: ["jul"],
+          selectedCount: 20,
+          moderatorCats: ["jul"],
+          moderatorCount: 20
         };
+      }
+
+      function cleanCats(list) {
+        if (!Array.isArray(list)) return null;
+        var out = [];
+        list.forEach(function (id) {
+          if (CATEGORIES.some(function (c) { return c.id === id; }) &&
+              categoryCount(id) > 0 && out.indexOf(id) === -1) out.push(id);
+        });
+        return out.length ? out : null;
+      }
+      function cleanCount(n) {
+        return COUNT_CHOICES.indexOf(n) !== -1 ? n : 20;
       }
 
       function loadState() {
@@ -1081,25 +1370,42 @@
           if (!raw) return state;
           var saved = JSON.parse(raw);
           if (!saved || typeof saved !== "object") return state;
-          if (Array.isArray(saved.answers) && saved.answers.length === QUESTIONS.length) {
+          // Current format: explicit question IDs for the ongoing quiz.
+          var ids = validQuestionIds(saved.quizIds);
+          if (!ids && Array.isArray(saved.answers) && saved.answers.length === 20) {
+            // Legacy format: the original 20 Christmas questions in order.
+            ids = LEGACY_QUESTION_IDS.slice();
+          }
+          if (ids && Array.isArray(saved.answers) && saved.answers.length === ids.length) {
+            state.quizIds = ids;
             state.answers = saved.answers.map(function (a) {
               return (a === 0 || a === 1 || a === 2) ? a : null;
             });
+            var cats = cleanCats(saved.quizCats);
+            state.quizCats = cats || ["jul"];
+            if (Array.isArray(saved.optionOrders) && saved.optionOrders.length === ids.length) {
+              state.optionOrders = saved.optionOrders;
+            }
+            if (typeof saved.current === "number") {
+              state.current = Math.min(Math.max(0, saved.current), ids.length - 1);
+            }
           }
-          if (Array.isArray(saved.optionOrders) && saved.optionOrders.length === QUESTIONS.length) {
-            state.optionOrders = saved.optionOrders;
-          }
-          if (typeof saved.current === "number") {
-            state.current = Math.min(Math.max(0, saved.current), QUESTIONS.length - 1);
-          }
-          state.started = !!saved.started;
-          state.finished = !!saved.finished;
+          state.started = !!saved.started && state.quizIds.length > 0;
+          state.finished = !!saved.finished && state.quizIds.length > 0;
           state.counted = !!saved.counted;
           state.best = typeof saved.best === "number" ? saved.best : null;
+          state.bestTotal = typeof saved.bestTotal === "number" ? saved.bestTotal
+            : (state.best !== null ? 20 : null);
           state.last = typeof saved.last === "number" ? saved.last : null;
+          state.lastTotal = typeof saved.lastTotal === "number" ? saved.lastTotal
+            : (state.last !== null ? 20 : null);
           state.games = typeof saved.games === "number" ? saved.games : 0;
           state.history = Array.isArray(saved.history) ? saved.history.slice(0, 10) : [];
           state.lang = saved.lang === "zo" ? "zo" : "sv";
+          state.selectedCats = cleanCats(saved.selectedCats) || ["jul"];
+          state.selectedCount = cleanCount(saved.selectedCount);
+          state.moderatorCats = cleanCats(saved.moderatorCats) || ["jul"];
+          state.moderatorCount = cleanCount(saved.moderatorCount);
           if (state.finished && state.answers.some(function (a) { return a === null; })) {
             state.finished = false;
             state.counted = false;
@@ -1156,6 +1462,12 @@
         data: function () {
           return {
             view: initial.finished ? "result" : "start",
+            quizIds: initial.quizIds,
+            quizCats: initial.quizCats,
+            selectedCats: initial.selectedCats,
+            selectedCount: initial.selectedCount,
+            moderatorCats: initial.moderatorCats,
+            moderatorCount: initial.moderatorCount,
             answers: initial.answers,
             optionOrders: initial.optionOrders,
             current: initial.current,
@@ -1163,7 +1475,9 @@
             finished: initial.finished,
             counted: initial.counted,
             best: initial.best,
+            bestTotal: initial.bestTotal,
             last: initial.last,
+            lastTotal: initial.lastTotal,
             games: initial.games,
             history: initial.history,
             lang: initial.lang,
@@ -1199,11 +1513,31 @@
           inProgress: function () {
             return this.started && !this.finished && this.answeredCount > 0;
           },
+          quizTotal: function () {
+            return this.quizIds.length;
+          },
+          bankTotal: function () {
+            return QUESTION_BANK.length;
+          },
+          soloPool: function () {
+            return poolFor(this.selectedCats).length;
+          },
+          soloEffectiveCount: function () {
+            return Math.min(this.selectedCount, this.soloPool);
+          },
+          moderatorPool: function () {
+            return poolFor(this.moderatorCats).length;
+          },
+          moderatorEffectiveCount: function () {
+            return Math.min(this.moderatorCount, this.moderatorPool);
+          },
           progressPct: function () {
-            return (this.answeredCount / QUESTIONS.length) * 100;
+            return this.quizTotal ? (this.answeredCount / this.quizTotal) * 100 : 0;
           },
           currentQuestion: function () {
-            return (this.lang === "zo" ? QUESTIONS_ZO : QUESTIONS)[this.current];
+            var entry = QUESTION_BY_ID[this.quizIds[this.current]] ||
+              QUESTION_BANK[0];
+            return localizedQuestion(entry, this.lang);
           },
           currentOptions: function () {
             var q = this.currentQuestion;
@@ -1214,32 +1548,51 @@
           },
           score: function () {
             var answers = this.answers;
-            return QUESTIONS.reduce(function (sum, q, i) {
-              return sum + (answers[i] === q.correct ? 1 : 0);
+            return this.quizIds.reduce(function (sum, id, i) {
+              var entry = QUESTION_BY_ID[id];
+              return sum + (entry && answers[i] === entry.correct ? 1 : 0);
             }, 0);
           },
           resultTitle: function () {
-            return STRINGS[this.lang].resultTitle(this.score);
+            return STRINGS[this.lang].resultTitle(this.score, this.quizTotal);
           },
           resultMessage: function () {
-            return STRINGS[this.lang].resultMessage(this.score);
+            return STRINGS[this.lang].resultMessage(this.score, this.quizTotal);
           },
           ringCircumference: function () {
             return 2 * Math.PI * 78;
           },
           ringOffset: function () {
-            return this.ringCircumference * (1 - this.score / QUESTIONS.length);
+            return this.ringCircumference * (1 - (this.quizTotal ? this.score / this.quizTotal : 0));
           },
           // ----- Live session computed -----
           sessionPhase: function () {
             return this.sessionData ? this.sessionData.phase : null;
           },
+          sessionIds: function () {
+            var ids = this.sessionData ? validQuestionIds(this.sessionData.questionIds) : null;
+            // Legacy sessions without questionIds: original 20 Christmas questions.
+            return ids || LEGACY_QUESTION_IDS;
+          },
+          sessionTotal: function () {
+            return this.sessionIds.length;
+          },
+          sessionCats: function () {
+            var cats = this.sessionData && Array.isArray(this.sessionData.categories)
+              ? this.sessionData.categories.filter(function (id) {
+                  return CATEGORIES.some(function (c) { return c.id === id; });
+                })
+              : [];
+            return cats.length ? cats : ["jul"];
+          },
           sessionQIndex: function () {
             var i = this.sessionData ? this.sessionData.questionIndex : 0;
-            return (typeof i === "number" && i >= 0 && i < QUESTIONS.length) ? i : 0;
+            return (typeof i === "number" && i >= 0 && i < this.sessionTotal) ? i : 0;
           },
           sessionQuestion: function () {
-            return (this.lang === "zo" ? QUESTIONS_ZO : QUESTIONS)[this.sessionQIndex];
+            var entry = QUESTION_BY_ID[this.sessionIds[this.sessionQIndex]] ||
+              QUESTION_BANK[0];
+            return localizedQuestion(entry, this.lang);
           },
           sessionOptions: function () {
             var q = this.sessionQuestion;
@@ -1279,11 +1632,14 @@
           },
           leaderboard: function () {
             var answers = (this.sessionData && this.sessionData.answers) || {};
+            var sessionIds = this.sessionIds;
             var rows = this.sessionPlayers.map(function (p) {
               var score = 0;
-              for (var i = 0; i < QUESTIONS.length; i++) {
+              var ids = sessionIds;
+              for (var i = 0; i < ids.length; i++) {
                 var a = (answers["q" + i] || {})[p.uid];
-                if (a && a.choice === QUESTIONS[i].correct) score += 1;
+                var entry = QUESTION_BY_ID[ids[i]];
+                if (a && entry && a.choice === entry.correct) score += 1;
               }
               return { uid: p.uid, name: p.name, connected: p.connected, score: score, rank: 0 };
             });
@@ -1321,6 +1677,8 @@
           save: function () {
             try {
               window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                quizIds: this.quizIds,
+                quizCats: this.quizCats,
                 answers: this.answers,
                 optionOrders: this.optionOrders,
                 current: this.current,
@@ -1328,10 +1686,16 @@
                 finished: this.finished,
                 counted: this.counted,
                 best: this.best,
+                bestTotal: this.bestTotal,
                 last: this.last,
+                lastTotal: this.lastTotal,
                 games: this.games,
                 history: this.history,
-                lang: this.lang
+                lang: this.lang,
+                selectedCats: this.selectedCats,
+                selectedCount: this.selectedCount,
+                moderatorCats: this.moderatorCats,
+                moderatorCount: this.moderatorCount
               }));
             } catch (e) { /* storage full/blocked: keep playing in-memory */ }
           },
@@ -1347,35 +1711,80 @@
             this.applyLang();
             this.save();
           },
+          toggleCategory: function (mode, catId) {
+            if (categoryCount(catId) === 0) return;
+            var key = mode === "moderator" ? "moderatorCats" : "selectedCats";
+            var list = this[key].slice();
+            var idx = list.indexOf(catId);
+            if (idx === -1) list.push(catId);
+            else list.splice(idx, 1);
+            this[key] = list;
+            this.save();
+          },
+          selectAllCategories: function (mode) {
+            var key = mode === "moderator" ? "moderatorCats" : "selectedCats";
+            this[key] = CATEGORIES.filter(function (c) {
+              return categoryCount(c.id) > 0;
+            }).map(function (c) { return c.id; });
+            this.save();
+          },
+          setCount: function (mode, count) {
+            if (COUNT_CHOICES.indexOf(count) === -1) return;
+            if (mode === "moderator") this.moderatorCount = count;
+            else this.selectedCount = count;
+            this.save();
+          },
+          categoryNames: function (catIds) {
+            var lang = this.lang;
+            return catIds.map(function (id) { return categoryName(id, lang); }).join(", ");
+          },
           newRound: function () {
-            this.answers = QUESTIONS.map(function () { return null; });
-            this.optionOrders = shuffledOptions();
+            var count = this.soloEffectiveCount;
+            if (!count) return false;
+            this.quizCats = this.selectedCats.slice();
+            this.quizIds = drawQuestionIds(this.selectedCats, count);
+            this.answers = this.quizIds.map(function () { return null; });
+            this.optionOrders = shuffledOptions(this.quizIds.length);
             this.current = 0;
             this.started = true;
             this.finished = false;
             this.counted = false;
             this.chosenNow = null;
             this.save();
+            return true;
           },
           startQuiz: function () {
-            if (!this.started || this.finished) this.newRound();
-            if (!this.optionOrders) {
-              this.optionOrders = shuffledOptions();
-              this.save();
+            if (this.inProgress) {
+              if (!this.optionOrders) {
+                this.optionOrders = shuffledOptions(this.quizTotal);
+                this.save();
+              }
+            } else if (!this.newRound()) {
+              return;
             }
             this.view = "quiz";
             this.focusQuestion();
           },
           playAgain: function () {
             this.clearArmed = false;
-            this.newRound();
+            // Same categories/count as the finished quiz, freshly drawn.
+            this.selectedCats = this.quizCats.slice();
+            if (COUNT_CHOICES.indexOf(this.quizTotal) !== -1) {
+              this.selectedCount = this.quizTotal;
+            }
+            if (!this.newRound()) { this.view = "start"; return; }
             this.view = "quiz";
             window.scrollTo({ top: 0, behavior: "smooth" });
             this.focusQuestion();
           },
+          changeSetup: function () {
+            this.clearArmed = false;
+            this.view = "start";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          },
           answer: function (orig) {
             // Locked: a question that already has an answer can never be changed
-            // until all 20 questions are answered and a new round is started.
+            // until all questions are answered and a new round is started.
             if (this.view !== "quiz") return;
             if (this.chosenNow !== null) return;
             if (this.answers[this.current] !== null) return;
@@ -1386,7 +1795,7 @@
             var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             window.setTimeout(function () {
               self.chosenNow = null;
-              if (self.current < QUESTIONS.length - 1) {
+              if (self.current < self.quizTotal - 1) {
                 self.current += 1;
                 self.save();
                 self.focusQuestion();
@@ -1401,8 +1810,21 @@
               this.counted = true;
               this.games += 1;
               this.last = this.score;
-              this.best = this.best === null ? this.score : Math.max(this.best, this.score);
-              this.history.unshift({ score: this.score, date: new Date().toISOString() });
+              this.lastTotal = this.quizTotal;
+              // Best is compared by share of correct answers, so rounds
+              // with different lengths stay comparable.
+              if (this.best === null || !this.bestTotal ||
+                  this.score / this.quizTotal > this.best / this.bestTotal) {
+                this.best = this.score;
+                this.bestTotal = this.quizTotal;
+              }
+              this.history.unshift({
+                score: this.score,
+                total: this.quizTotal,
+                count: this.quizTotal,
+                categories: this.quizCats.slice(),
+                date: new Date().toISOString()
+              });
               this.history = this.history.slice(0, 10);
             }
             this.save();
@@ -1420,7 +1842,9 @@
             window.clearTimeout(this.clearTimer);
             this.clearArmed = false;
             this.best = null;
+            this.bestTotal = null;
             this.last = null;
+            this.lastTotal = null;
             this.games = 0;
             this.history = [];
             this.save();
@@ -1479,7 +1903,7 @@
             this.endArmed = false;
             this.copyMsg = false;
             this.sessionError = "";
-            if (!this.sessionOptionOrders) this.sessionOptionOrders = shuffledOptions();
+            if (!this.sessionOptionOrders) this.sessionOptionOrders = shuffledOptions(50);
             this.persistSession();
             this.view = "session";
             window.scrollTo({ top: 0 });
@@ -1537,9 +1961,18 @@
             this.view = "start";
             window.scrollTo({ top: 0 });
           },
+          openModeratorSetup: function () {
+            this.sessionError = "";
+            this.view = "moderatorSetup";
+            window.scrollTo({ top: 0 });
+          },
           createSession: function () {
             var self = this;
             if (this.sessionBusy) return;
+            var questionIds = drawQuestionIds(
+              this.moderatorCats, this.moderatorEffectiveCount);
+            if (!questionIds.length) return;
+            var categories = this.moderatorCats.slice();
             this.sessionBusy = true;
             this.sessionError = "";
             fbSignIn().then(function (uid) {
@@ -1556,6 +1989,9 @@
                     phase: "lobby",
                     questionIndex: 0,
                     currentQuestion: "q0",
+                    questionIds: questionIds,
+                    categories: categories,
+                    questionCount: questionIds.length,
                     createdAt: Date.now()
                   }).then(function () { return code; });
                 });
@@ -1710,7 +2146,7 @@
             this.moderatorUpdate({ phase: "reveal" });
           },
           nextQuestion: function () {
-            if (this.sessionQIndex >= QUESTIONS.length - 1) {
+            if (this.sessionQIndex >= this.sessionTotal - 1) {
               this.moderatorUpdate({ phase: "finished" });
             } else {
               var next = this.sessionQIndex + 1;
@@ -1746,7 +2182,7 @@
               self.sessionBusy = false;
               self.resumeInfo = null;
               self.leaveToStart(true);
-              if (thenCreateNew) self.createSession();
+              if (thenCreateNew) self.openModeratorSetup();
             }).catch(function (err) {
               self.sessionBusy = false;
               self._expectSessionDelete = false;
@@ -1800,8 +2236,19 @@
             this.countedSessionKey = key;
             this.games += 1;
             this.last = row.score;
-            this.best = this.best === null ? row.score : Math.max(this.best, row.score);
-            this.history.unshift({ score: row.score, date: new Date().toISOString() });
+            this.lastTotal = this.sessionTotal;
+            if (this.best === null || !this.bestTotal ||
+                row.score / this.sessionTotal > this.best / this.bestTotal) {
+              this.best = row.score;
+              this.bestTotal = this.sessionTotal;
+            }
+            this.history.unshift({
+              score: row.score,
+              total: this.sessionTotal,
+              count: this.sessionTotal,
+              categories: this.sessionCats.slice(),
+              date: new Date().toISOString()
+            });
             this.history = this.history.slice(0, 10);
             this.save();
             this.persistSession();
@@ -1838,7 +2285,9 @@
         render: function () {
           var vm = this;
           var t = STRINGS[vm.lang];
-          var QS = vm.lang === "zo" ? QUESTIONS_ZO : QUESTIONS;
+          var QS = vm.quizIds.map(function (id) {
+            return localizedQuestion(QUESTION_BY_ID[id], vm.lang);
+          });
 
           function langSwitch() {
             function langBtn(code, label) {
@@ -1860,16 +2309,17 @@
           }
 
           function statsBlock() {
-            function stat(num, small, label) {
+            function stat(num, total, label) {
               return h("div", { class: "stat" }, [
-                h("div", { class: "num" }, small ? [String(num), h("small", " / 20")] : [String(num)]),
+                h("div", { class: "num" },
+                  total ? [String(num), h("small", " / " + total)] : [String(num)]),
                 h("div", { class: "lbl" }, label)
               ]);
             }
             return h("div", { class: "stats", "aria-label": t.statsLabel }, [
-              stat(vm.best, true, t.bestLabel),
-              stat(vm.last, true, t.lastLabel),
-              stat(vm.games, false, t.gamesLabel(vm.games))
+              stat(vm.best, vm.bestTotal, t.bestLabel),
+              stat(vm.last, vm.lastTotal, t.lastLabel),
+              stat(vm.games, null, t.gamesLabel(vm.games))
             ]);
           }
 
@@ -1880,6 +2330,119 @@
             }, [icon("check", 17), t.savedLine]);
           }
 
+          function bankCounter() {
+            return h("div", { class: "bank-counter", role: "status" }, [
+              h("span", { class: "bank-num" }, vm.bankTotal + " / " + BANK_GOAL),
+              h("span", t.bankCounter(vm.bankTotal))
+            ]);
+          }
+
+          function categoryPicker(mode) {
+            var selected = mode === "moderator" ? vm.moderatorCats : vm.selectedCats;
+            var chosenCount = mode === "moderator" ? vm.moderatorCount : vm.selectedCount;
+            var pool = mode === "moderator" ? vm.moderatorPool : vm.soloPool;
+            var effective = mode === "moderator"
+              ? vm.moderatorEffectiveCount : vm.soloEffectiveCount;
+            var catButtons = CATEGORIES.map(function (cat) {
+              var n = categoryCount(cat.id);
+              var isSel = selected.indexOf(cat.id) !== -1;
+              var name = vm.lang === "zo" ? cat.zo : cat.sv;
+              return h("button", {
+                key: cat.id, type: "button",
+                class: "cat-btn" + (isSel ? " selected" : ""),
+                disabled: n === 0,
+                "aria-pressed": isSel ? "true" : "false",
+                onClick: function () { vm.toggleCategory(mode, cat.id); }
+              }, [
+                h("span", { class: "cat-name" }, [
+                  h("span", { class: "cat-check", "aria-hidden": "true" },
+                    isSel ? [icon("check", 14)] : []),
+                  h("span", name)
+                ]),
+                h("span", { class: "cat-meta" },
+                  n === 0
+                    ? t.comingSoon + " · " + t.questionsOfGoal(0, CATEGORY_GOAL)
+                    : t.questionsOfGoal(n, CATEGORY_GOAL)),
+                h("span", { class: "cat-bar", "aria-hidden": "true" }, [
+                  h("span", {
+                    style: {
+                      display: "block", height: "100%",
+                      width: Math.min(100, n / CATEGORY_GOAL * 100) + "%",
+                      background: "linear-gradient(90deg,#c9972f,#e5bd5e)",
+                      borderRadius: "999px"
+                    }
+                  })
+                ])
+              ]);
+            });
+            var countButtons = COUNT_CHOICES.map(function (n) {
+              var isSel = chosenCount === n;
+              return h("button", {
+                key: n, type: "button",
+                class: "count-btn" + (isSel ? " selected" : ""),
+                disabled: n > pool,
+                "aria-pressed": isSel ? "true" : "false",
+                onClick: function () { vm.setCount(mode, n); }
+              }, String(n));
+            });
+            var notes = [];
+            if (!selected.length || pool === 0) {
+              notes.push(h("p", { class: "picker-note warn", role: "status" },
+                t.needCategory));
+            } else {
+              notes.push(h("p", { class: "picker-note", role: "status" },
+                t.poolNote(pool, effective)));
+              if (chosenCount > pool) {
+                notes.push(h("p", { class: "picker-note warn", role: "status" },
+                  t.capNote(pool)));
+              }
+            }
+            return h("div", [
+              h("section", { class: "picker", "aria-label": t.chooseCategories }, [
+                h("h3", t.chooseCategories),
+                h("p", { class: "picker-sub" }, t.chooseCategoriesSub),
+                h("div", { class: "cat-grid" }, catButtons),
+                h("div", { class: "actions", style: { marginTop: "12px" } }, [
+                  h("button", {
+                    type: "button", class: "btn btn-ghost",
+                    onClick: function () { vm.selectAllCategories(mode); }
+                  }, t.selectAll)
+                ])
+              ]),
+              h("section", { class: "picker", "aria-label": t.chooseCount }, [
+                h("h3", t.chooseCount),
+                h("p", { class: "picker-sub" }, t.chooseCountSub),
+                h("div", { class: "count-row", role: "group", "aria-label": t.chooseCount },
+                  countButtons),
+                notes
+              ])
+            ]);
+          }
+
+          function moderatorSetupView() {
+            var canCreate = vm.moderatorEffectiveCount > 0;
+            return h("main", { key: "moderator-setup", class: "card" }, [
+              h("h2", t.moderatorSetupHeading),
+              h("p", { class: "lead" }, t.moderatorSetupText),
+              bankCounter(),
+              categoryPicker("moderator"),
+              vm.sessionError
+                ? h("div", { class: "notice error", role: "alert" }, vm.sessionError)
+                : null,
+              h("div", { class: "actions" }, [
+                h("button", {
+                  type: "button", class: "btn btn-primary",
+                  disabled: vm.sessionBusy || !canCreate,
+                  onClick: function () { vm.createSession(); }
+                }, vm.sessionBusy ? t.creating : t.createSessionBtn),
+                h("button", {
+                  type: "button", class: "btn btn-ghost",
+                  onClick: function () { vm.sessionError = ""; vm.view = "start"; }
+                }, t.backBtn)
+              ])
+            ]);
+          }
+
           function startView() {
             var children = [
               h("h2", vm.inProgress ? t.startHeadingResume : t.startHeading),
@@ -1888,7 +2451,7 @@
             if (vm.inProgress) {
               children.push(h("div", { class: "resume-note", role: "status" }, [
                 icon("lock", 20),
-                h("span", t.resume(vm.answeredCount))
+                h("span", t.resume(vm.answeredCount, vm.quizTotal))
               ]));
             }
             var ruleIcons = ["star", "lock", "check"];
@@ -1901,12 +2464,22 @@
                 h("span", [h("strong", r[1]), r[2]])
               ]);
             })));
+            children.push(bankCounter());
+            if (vm.inProgress) {
+              children.push(h("div", { class: "setup-summary", role: "status" },
+                t.yourQuizSummary(vm.categoryNames(vm.quizCats), vm.quizTotal)));
+            } else {
+              children.push(categoryPicker("solo"));
+            }
             children.push(h("div", { class: "actions" }, [
               h("button", {
                 type: "button", class: "btn btn-primary",
+                disabled: !vm.inProgress && vm.soloEffectiveCount === 0,
                 onClick: function () { vm.startQuiz(); }
               }, [
-                vm.inProgress ? t.continueBtn(vm.current + 1) : t.startBtn,
+                vm.inProgress
+                  ? t.continueBtn(vm.current + 1)
+                  : t.startWithCount(vm.soloEffectiveCount),
                 icon("arrow", 19)
               ])
             ]));
@@ -1917,9 +2490,13 @@
                 children.push(h("div", { class: "history" }, [
                   h("h3", t.historyHeading),
                   h("ul", vm.history.slice(0, 5).map(function (entry, i) {
+                    var total = typeof entry.total === "number" ? entry.total : 20;
+                    var cats = Array.isArray(entry.categories) && entry.categories.length
+                      ? entry.categories : ["jul"];
                     return h("li", { key: i }, [
                       h("span", vm.formatDate(entry.date)),
-                      h("b", t.historyScore(entry.score))
+                      h("b", t.historyScore(entry.score, total)),
+                      h("span", { class: "hist-cats" }, vm.categoryNames(cats))
                     ]);
                   }))
                 ]));
@@ -1954,8 +2531,8 @@
                 }, t.joinBtn),
                 h("button", {
                   type: "button", class: "btn btn-primary", disabled: vm.sessionBusy,
-                  onClick: function () { vm.createSession(); }
-                }, vm.sessionBusy ? t.creating : t.moderatorBtn)
+                  onClick: function () { vm.openModeratorSetup(); }
+                }, t.moderatorBtn)
               ])
             ]));
             children.push(h("section", { class: "qr-share", "aria-label": t.qrHeading }, [
@@ -2004,7 +2581,7 @@
               ]);
             });
             var dots = [];
-            for (var n = 1; n <= 20; n++) {
+            for (var n = 1; n <= vm.quizTotal; n++) {
               var cls = "";
               if (vm.answers[n - 1] !== null) cls = "done";
               else if (n - 1 === vm.current) cls = "now";
@@ -2012,7 +2589,7 @@
             }
             return h("main", { key: "quiz", class: "card" }, [
               h("div", { class: "quiz-meta" }, [
-                h("span", { class: "of" }, t.questionOf(vm.current + 1)),
+                h("span", { class: "of" }, t.questionOf(vm.current + 1, vm.quizTotal)),
                 h("span", { class: "locked-note" }, [
                   icon("lock", 15),
                   t.lockedNote(vm.answeredCount)
@@ -2021,11 +2598,11 @@
               h("div", {
                 class: "progress", role: "progressbar",
                 "aria-valuenow": vm.answeredCount,
-                "aria-valuemin": 0, "aria-valuemax": 20,
-                "aria-label": t.progressLabel(vm.answeredCount)
+                "aria-valuemin": 0, "aria-valuemax": vm.quizTotal,
+                "aria-label": t.progressLabel(vm.answeredCount, vm.quizTotal)
               }, [h("div", { style: { width: vm.progressPct + "%" } })]),
               h("p", { class: "sr-only", "aria-live": "polite" },
-                t.questionOf(vm.current + 1) + ": " + vm.currentQuestion.q),
+                t.questionOf(vm.current + 1, vm.quizTotal) + ": " + vm.currentQuestion.q),
               h("h2", { class: "question", ref: "questionHeading", tabindex: -1 }, vm.currentQuestion.q),
               h("div", { class: "options" }, options),
               h("p", { class: "quiz-hint" }, t.quizHint),
@@ -2054,7 +2631,7 @@
 
             var ring = h("div", {
               class: "ring-wrap", role: "img",
-              "aria-label": t.scoreAria(vm.score)
+              "aria-label": t.scoreAria(vm.score, vm.quizTotal)
             }, [
               h("svg", { width: 178, height: 178, viewBox: "0 0 178 178", "aria-hidden": "true" }, [
                 h("defs", [
@@ -2075,14 +2652,16 @@
                 })
               ]),
               h("div", { class: "ring-center" }, [
-                h("div", { class: "score" }, [String(vm.score), h("small", " / 20")]),
+                h("div", { class: "score" }, [String(vm.score), h("small", " / " + vm.quizTotal)]),
                 h("div", { class: "poang" }, t.pointsLabel)
               ])
             ]);
 
             return h("main", { key: "result", class: "card result" }, [
               h("div", { class: "result-top" }, [
-                h("h2", t.resultHeading),
+                h("h2", t.resultHeading(vm.quizTotal)),
+                h("p", { class: "waiting", style: { marginTop: "0" } },
+                  t.yourQuizSummary(vm.categoryNames(vm.quizCats), vm.quizTotal)),
                 ring,
                 h("p", { class: "result-msg" }, [h("strong", vm.resultTitle), " " + vm.resultMessage]),
                 savedLine(true)
@@ -2093,6 +2672,10 @@
                   type: "button", class: "btn btn-primary",
                   onClick: function () { vm.playAgain(); }
                 }, [icon("refresh", 19), t.playAgain]),
+                h("button", {
+                  type: "button", class: "btn btn-secondary",
+                  onClick: function () { vm.changeSetup(); }
+                }, t.changeSetup),
                 h("button", {
                   type: "button",
                   class: "btn btn-ghost" + (vm.clearArmed ? " armed" : ""),
@@ -2314,8 +2897,11 @@
             var total = vm.sessionPlayers.length;
             var answered = vm.answeredPlayerCount;
 
+            var setupSummary = h("div", { class: "setup-summary", role: "status" },
+              t.sessionSetupSummary(vm.categoryNames(vm.sessionCats), vm.sessionTotal));
             if (phase === "lobby" && isMod) {
               var qr = vm.sessionQr;
+              children.push(setupSummary);
               children.push(h("p", { class: "waiting", style: { marginTop: "0" } }, t.codeShareText));
               children.push(h("div", { class: "big-code", "aria-label": t.codeLabel + " " + vm.sessionCode },
                 vm.sessionCode));
@@ -2353,6 +2939,7 @@
               ]));
             } else if (phase === "lobby") {
               children.push(h("h2", t.waitingStart));
+              children.push(setupSummary);
               children.push(h("p", { class: "lead" }, t.youAre(vm.playerName, vm.sessionCode)));
               children.push(h("h3", { class: "session-h" }, t.playersHeading(total)));
               children.push(playerStatusList(false, false));
@@ -2364,16 +2951,19 @@
               ]));
             } else if (phase === "question") {
               children.push(h("div", { class: "quiz-meta" }, [
-                h("span", { class: "of" }, t.questionOf(vm.sessionQIndex + 1)),
+                h("span", { class: "of" }, t.questionOf(vm.sessionQIndex + 1, vm.sessionTotal)),
                 h("span", { class: "locked-note" }, t.answeredCount(answered, total))
               ]));
               children.push(h("div", {
                 class: "progress", role: "progressbar",
-                "aria-valuenow": vm.sessionQIndex, "aria-valuemin": 0, "aria-valuemax": 20,
-                "aria-label": t.questionOf(vm.sessionQIndex + 1)
-              }, [h("div", { style: { width: (vm.sessionQIndex / 20 * 100) + "%" } })]));
+                "aria-valuenow": vm.sessionQIndex, "aria-valuemin": 0,
+                "aria-valuemax": vm.sessionTotal,
+                "aria-label": t.questionOf(vm.sessionQIndex + 1, vm.sessionTotal)
+              }, [h("div", {
+                style: { width: (vm.sessionTotal ? vm.sessionQIndex / vm.sessionTotal * 100 : 0) + "%" }
+              })]));
               children.push(h("p", { class: "sr-only", "aria-live": "polite" },
-                t.questionOf(vm.sessionQIndex + 1) + ": " + q.q));
+                t.questionOf(vm.sessionQIndex + 1, vm.sessionTotal) + ": " + q.q));
               children.push(h("h2", { class: "question" }, q.q));
               if (isMod) {
                 children.push(sessionOptionsNode("moderator"));
@@ -2405,7 +2995,7 @@
               }
             } else if (phase === "reveal") {
               children.push(h("div", { class: "quiz-meta" }, [
-                h("span", { class: "of" }, t.questionOf(vm.sessionQIndex + 1)),
+                h("span", { class: "of" }, t.questionOf(vm.sessionQIndex + 1, vm.sessionTotal)),
                 h("span", { class: "locked-note" }, t.answeredCount(answered, total))
               ]));
               children.push(h("h2", { class: "question" }, q.q));
@@ -2420,7 +3010,7 @@
                   h("button", {
                     type: "button", class: "btn btn-primary", disabled: vm.sessionBusy,
                     onClick: function () { vm.nextQuestion(); }
-                  }, vm.sessionQIndex >= 19 ? t.showFinal : t.nextQuestion),
+                  }, vm.sessionQIndex >= vm.sessionTotal - 1 ? t.showFinal : t.nextQuestion),
                   endSessionButton(t.endSession)
                 ]));
               } else {
@@ -2437,9 +3027,10 @@
               }
             } else if (phase === "finished") {
               children.push(h("h2", { style: { textAlign: "center" } }, t.finalHeading));
+              children.push(setupSummary);
               if (!isMod && vm.myLeaderboardRow) {
                 children.push(h("div", { class: "final-score" },
-                  vm.myLeaderboardRow.score + " / 20"));
+                  vm.myLeaderboardRow.score + " / " + vm.sessionTotal));
                 children.push(h("p", { class: "waiting" },
                   t.finalRank(vm.myLeaderboardRow.rank, total) + " " + t.savedLine));
               }
@@ -2469,6 +3060,7 @@
           var viewNode = vm.view === "start" ? startView()
             : vm.view === "quiz" ? quizView()
             : vm.view === "join" ? joinView()
+            : vm.view === "moderatorSetup" ? moderatorSetupView()
             : vm.view === "session" ? sessionView()
             : resultView();
 
@@ -2481,7 +3073,7 @@
               }),
               h("div", { class: "hero-text" }, [
                 h("h1", t.heroTitle),
-                h("p", t.heroSub)
+                h("p", t.heroSub(vm.bankTotal))
               ])
             ]),
             h(Vue.Transition, { name: "fade", mode: "out-in" }, {
