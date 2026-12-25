@@ -796,6 +796,116 @@
         { q: "”Jakob pan aksi khat hong suak ding hi” ci-in kua in kamsang gen ahi hiam?", options: ["Mose", "Bileam", "Samuel"], ref: "Min 24:17", note: "Jakob pan aksi suak ding cih kamsangna Bileam in gen hi." }
       ];
 
+      // 50 questions for category 2 (Gamla testamentets berättelser).
+      // IDs gt-01..gt-50. Zopau below is a draft for user review.
+      var QUESTIONS_GT = [
+        { q: "Vad skapade Gud först, enligt 1 Mosebok 1?", options: ["Ljuset", "Solen", "Djuren"], correct: 0, ref: "1 Mos 1:3", note: "Det första Gud sade var: ”Varde ljus!” – solen skapades först på fjärde dagen." },
+        { q: "På vilken dag skapade Gud människan?", options: ["På femte dagen", "På sjätte dagen", "På sjunde dagen"], correct: 1, ref: "1 Mos 1:26–31", note: "Människan skapades på sjätte dagen, till Guds avbild. Sjunde dagen vilade Gud." },
+        { q: "Av vilket träd fick Adam och Eva inte äta i Edens lustgård?", options: ["Livets träd", "Fikonträdet", "Trädet med kunskap om gott och ont"], correct: 2, ref: "1 Mos 2:16–17", note: "De fick äta av alla träd utom trädet med kunskap om gott och ont." },
+        { q: "Vem frestade Eva att äta av den förbjudna frukten?", options: ["Ormen", "Räven", "En ängel"], correct: 0, ref: "1 Mos 3:1–6", note: "Ormen sade att de inte skulle dö, och Eva tog av frukten och gav också åt Adam." },
+        { q: "Vad gjorde Kain mot sin bror Abel?", options: ["Han stal hans får", "Han dödade honom", "Han sålde honom som slav"], correct: 1, ref: "1 Mos 4:8", note: "Kain var avundsjuk på Abel och dödade honom ute på fältet." },
+        { q: "Hur många människor räddades i Noas ark?", options: ["Sex", "Tolv", "Åtta"], correct: 2, ref: "1 Mos 7:13", note: "Noa, hans hustru, hans tre söner och deras hustrur – åtta personer." },
+        { q: "Hur länge regnade det under syndafloden?", options: ["Fyrtio dagar och fyrtio nätter", "Sju dagar", "Ett år"], correct: 0, ref: "1 Mos 7:12", note: "Regnet föll i fyrtio dagar och fyrtio nätter, och vattnet steg över bergen." },
+        { q: "Varför slutade människorna att bygga tornet i Babel?", options: ["Stenarna tog slut", "Gud förvirrade deras språk", "En flod förstörde tornet"], correct: 1, ref: "1 Mos 11:7–9", note: "Gud förvirrade språken så att de inte förstod varandra, och de spreds över jorden." },
+        { q: "Vart kallade Gud Abraham att gå?", options: ["Till Egypten", "Till Rom", "Till landet som Gud skulle visa honom"], correct: 2, ref: "1 Mos 12:1", note: "Abraham skulle lämna sitt land och gå till det land Gud visade honom – Kanaan." },
+        { q: "Vad lovade Gud Abraham om hans efterkommande?", options: ["De skulle bli lika många som stjärnorna", "De skulle bli kungar i Egypten", "De skulle aldrig behöva arbeta"], correct: 0, ref: "1 Mos 15:5", note: "Gud visade Abraham stjärnorna och lovade att hans avkomma skulle bli lika talrik." },
+        { q: "Hur gammal var Sara när Isak föddes?", options: ["50 år", "90 år", "120 år"], correct: 1, ref: "1 Mos 17:17; 21:1–3", note: "Sara var 90 år och Abraham 100 när Isak föddes, precis som Gud hade lovat." },
+        { q: "Vem skulle Abraham offra på berget i Moria, innan Gud stoppade honom?", options: ["Sin tjänare", "Sin son Isak", "En bagge"], correct: 1, ref: "1 Mos 22:1–12", note: "Gud prövade Abraham, men stoppade honom – Abraham hade visat att han fruktade Gud." },
+        { q: "Vad offrade Abraham i stället för Isak?", options: ["En kalv", "Två duvor", "En bagge som fastnat i busken"], correct: 2, ref: "1 Mos 22:13", note: "Abraham såg en bagge som fastnat med hornen i en buske och offrade den." },
+        { q: "Vad sålde Esau sin förstfödslorätt till Jakob för?", options: ["En rätt linssoppa", "Guld och silver", "Tio kameler"], correct: 0, ref: "1 Mos 25:29–34", note: "Esau var hungrig och sålde sin förstfödslorätt för en rätt mat." },
+        { q: "Vad såg Jakob i drömmen i Betel?", options: ["En brinnande buske", "En stege som nådde upp till himlen", "Sju feta kor"], correct: 1, ref: "1 Mos 28:12", note: "Jakob såg en stege rest på jorden med toppen i himlen, och Guds änglar steg upp och ner." },
+        { q: "Vad gav Jakob till sin son Josef, som gjorde bröderna avundsjuka?", options: ["En färggrann mantel", "Ett svärd", "En guldring"], correct: 0, ref: "1 Mos 37:3–4", note: "Josef fick en särskild, färggrann mantel, och bröderna hatade honom för det." },
+        { q: "Varför hamnade Josef i fängelse i Egypten?", options: ["Han hade stulit faraos guld", "Han flydde från Egypten", "Potifars hustru ljög om honom"], correct: 2, ref: "1 Mos 39:14–20", note: "Potifars hustru anklagade Josef falskt, och Potifar satte honom i fängelse." },
+        { q: "Vad betydde faraos dröm om sju feta och sju magra kor?", options: ["Sju goda år följda av sju hungerår", "Sju krig mot grannländerna", "Sju söner till farao"], correct: 0, ref: "1 Mos 41:25–30", note: "Josef tydde drömmen: sju år av överflöd, sedan sju år av hungersnöd." },
+        { q: "Vem fann den lille Mose i korgen i Nilen?", options: ["Faraos dotter", "En herde", "Moses syster Mirjam"], correct: 0, ref: "2 Mos 2:5–6", note: "Faraos dotter hittade korgen, tyckte synd om barnet och tog honom som sin son." },
+        { q: "Vad skulle Mose ta av sig vid den brinnande busken?", options: ["Sin mantel", "Sina skor", "Sin stav"], correct: 1, ref: "2 Mos 3:5", note: "Gud sade: ”Ta av dig skorna, för platsen där du står är helig mark.”" },
+        { q: "Vad var den sista plågan över Egypten?", options: ["Gräshoppor åt upp skörden", "Mörker över hela landet", "Alla förstfödda dog"], correct: 2, ref: "2 Mos 12:29", note: "Vid midnatt dog alla förstfödda i Egypten, och farao lät äntligen folket gå." },
+        { q: "Vad strök israeliterna på dörrposterna vid den första påsken?", options: ["Olja", "Blod från påsklammet", "Vatten"], correct: 1, ref: "2 Mos 12:7", note: "Blodet på dörrposterna var tecknet, och fördärvaren gick förbi de husen." },
+        { q: "Hur tog sig israeliterna över Röda havet?", options: ["Med båtar", "De simmade över", "Havet delades och de gick på torr mark"], correct: 2, ref: "2 Mos 14:21–22", note: "Mose räckte ut handen, vattnet delades och folket gick över på torr mark." },
+        { q: "Vad åt israeliterna i öknen, som Gud gav dem varje morgon?", options: ["Manna från himlen", "Fisk från floderna", "Bröd från Egypten"], correct: 0, ref: "2 Mos 16:14–15", note: "Varje morgon låg manna på marken, som de samlade in till mat." },
+        { q: "Var fick Mose de tio budorden?", options: ["I Egypten", "På berget Sinai", "I Jerusalem"], correct: 1, ref: "2 Mos 19–20", note: "På berget Sinai gav Gud Mose lagens tavlor med de tio budorden." },
+        { q: "Vem gjorde guldkalven medan Mose var på berget?", options: ["Josua", "Kaleb", "Aron"], correct: 2, ref: "2 Mos 32:1–4", note: "Folket bad Aron göra en gud åt dem, och han formade en kalv av deras guldringar." },
+        { q: "Vilka två spejare ville lita på Gud och gå in i det utlovade landet?", options: ["Josua och Kaleb", "Ruben och Simeon", "Nadab och Abihu"], correct: 0, ref: "4 Mos 14:6–9", note: "Tio spejare var rädda för jättarna, men Josua och Kaleb litade på Guds löfte." },
+        { q: "Vad hände med dem som såg på kopparormen som Mose satte upp i öknen?", options: ["De blev blinda", "De blev helade från ormbetten", "Ingenting hände"], correct: 1, ref: "4 Mos 21:8–9", note: "Den som blivit biten och såg på kopparormen fick leva." },
+        { q: "Hur föll Jerikos murar?", options: ["Genom en jordbävning", "Fiender grävde under dem", "Efter trumpetstötar och folkets rop på sjunde dagen"], correct: 2, ref: "Jos 6:20", note: "På sjunde dagen blåste prästerna i trumpeterna, folket ropade, och muren föll." },
+        { q: "Vad hängde Rahab i sitt fönster som tecken?", options: ["Ett vitt tyg", "Ett rött snöre", "En lampa"], correct: 1, ref: "Jos 2:18", note: "Det röda snöret i fönstret visade vilket hus som skulle skonas." },
+        { q: "Vem var domaren och profetissan som ledde Israel tillsammans med Barak?", options: ["Debora", "Mirjam", "Hanna"], correct: 0, ref: "Dom 4:4–9", note: "Debora dömde Israel under palmen och sände bud till Barak att dra ut mot Sisera." },
+        { q: "Hur många män behöll Gideon för att strida mot midjaniterna?", options: ["300", "3 000", "32 000"], correct: 0, ref: "Dom 7:7", note: "Gud lät Gideon behålla bara 300 män, så att Israel skulle veta att segern kom från Gud." },
+        { q: "Var låg Simsons stora styrka?", options: ["I hans svärd", "I hans hår", "I hans mantel"], correct: 1, ref: "Dom 16:17", note: "Simson var nasir från födelsen, och ingen rakkniv hade rört hans hår." },
+        { q: "Vem var det Rut följde tillbaka till Betlehem när hon sade: ”Dit du går, går också jag”?", options: ["Hanna", "Sara", "Noomi"], correct: 2, ref: "Rut 1:16", note: "Rut lämnade sitt eget land för att följa sin svärmor Noomi och hennes Gud." },
+        { q: "Vem ropade på den unge Samuel på natten i templet?", options: ["Prästen Eli", "Herren (Gud)", "Hans mor Hanna"], correct: 1, ref: "1 Sam 3:4–10", note: "Samuel trodde att Eli ropade, men det var Herren som kallade honom." },
+        { q: "Varför förkastade Gud Saul som kung?", options: ["Han var för ung", "Han byggde ett tempel", "Han lydde inte Guds befallning"], correct: 2, ref: "1 Sam 15:22–23", note: "Saul sparade det bästa av bytet i stället för att lyda, och Samuel sade att lydnad är bättre än offer." },
+        { q: "Vad använde David för att besegra jätten Goliat?", options: ["Ett svärd och en sköld", "En slunga och en sten", "Pil och båge"], correct: 1, ref: "1 Sam 17:49–50", note: "David slungade en sten som träffade Goliat i pannan, och jätten föll." },
+        { q: "Vilken stad gjorde David till sin huvudstad?", options: ["Betlehem", "Hebron", "Jerusalem"], correct: 2, ref: "2 Sam 5:6–9", note: "David intog Sions borg och gjorde Jerusalem till huvudstad." },
+        { q: "Vad bad Salomo Gud om, när Gud sade att han fick önska vad han ville?", options: ["Rikedom", "Vishet", "Ett långt liv"], correct: 1, ref: "1 Kung 3:9–12", note: "Salomo bad om ett lyhört hjärta och vishet att döma folket, och Gud gav honom också rikedom och ära." },
+        { q: "Vem blev kung över nordriket Israel när riket delades efter Salomo?", options: ["Rehabeam", "Jerobeam", "Ahab"], correct: 1, ref: "1 Kung 12:20", note: "Tio stammar gjorde Jerobeam till kung, medan Rehabeam behöll Juda i söder." },
+        { q: "Vad hände på berget Karmel när Elia bad till Gud?", options: ["Regn föll genast", "Eld föll från himlen och förtärde offret", "Berget skakade"], correct: 1, ref: "1 Kung 18:38", note: "Herrens eld föll och förtärde offret, veden, stenarna och vattnet – folket ropade: ”Herren är Gud!”" },
+        { q: "Vad gjorde Elisa för den fattiga änkan med den lilla oljekrukan?", options: ["Oljan räckte till att fylla många kärl", "Han gav henne guld", "Han byggde henne ett hus"], correct: 0, ref: "2 Kung 4:1–7", note: "Änkan lånade kärl av grannarna, och oljan räckte tills alla kärl var fulla. Hon sålde oljan och betalade skulden." },
+        { q: "Vart flydde Jona i stället för att gå till Nineve?", options: ["Till Egypten", "Till Tarsis", "Till Jerusalem"], correct: 1, ref: "Jona 1:3", note: "Jona gick ombord på ett skepp till Tarsis för att fly undan Herrens uppdrag." },
+        { q: "Hur länge var Jona i den stora fiskens buk?", options: ["En dag och en natt", "Sju dagar", "Tre dagar och tre nätter"], correct: 2, ref: "Jona 1:17", note: "Jona var i fiskens buk i tre dagar och tre nätter och bad till Gud där." },
+        { q: "Varför kastades Daniel i lejongropen?", options: ["Han bad till Gud trots kungens förbud", "Han stal från templet", "Han vägrade arbeta"], correct: 0, ref: "Dan 6:10–16", note: "Daniel fortsatte att be till Gud tre gånger om dagen, fastän kungen hade förbjudit det." },
+        { q: "Hur många av Daniels vänner kastades i den brinnande ugnen?", options: ["Två", "Tre", "Sju"], correct: 1, ref: "Dan 3:19–25", note: "Sadrak, Mesak och Abed-Nego vägrade tillbe guldstatyn och kastades i ugnen – men Gud räddade dem." },
+        { q: "Vem var Esters kusin, som hade uppfostrat henne?", options: ["Haman", "Kungen Ahasveros", "Mordokai"], correct: 2, ref: "Est 2:5–7", note: "Mordokai tog hand om Ester som sin egen dotter när hennes föräldrar dog." },
+        { q: "Vad gjorde Esra när folket samlades i Jerusalem efter återkomsten från fångenskapen?", options: ["Han läste Mose lag för folket", "Han byggde stadsmuren", "Han krönte en ny kung"], correct: 0, ref: "Neh 8:1–3", note: "Esra läste lagen högt från morgon till middag, och folket lyssnade uppmärksamt." },
+        { q: "Vad byggde Nehemja upp igen i Jerusalem?", options: ["Templet", "Stadsmuren", "Kungens palats"], correct: 1, ref: "Neh 2:17; 6:15", note: "Nehemja ledde arbetet med att bygga upp Jerusalems mur, som blev färdig på 52 dagar." },
+        { q: "Vad sade Job när han hade förlorat allt han ägde?", options: ["”Herren gav och Herren tog, välsignat vare Herrens namn”", "”Gud har glömt mig för alltid”", "”Jag ska aldrig be igen”"], correct: 0, ref: "Job 1:21", note: "Job sörjde, men syndade inte med sina läppar – han prisade fortfarande Herrens namn." }
+      ];
+
+      // Zopau (Tedim) draft for category 2, same order.
+      // Awaiting the user's review/correction before GitHub publishing.
+      var QUESTIONS_GT_ZO_TEXT = [
+        { q: "Piancilna 1 sungah Pasian in a masa-in bang piangsak ahi hiam?", options: ["Khuavak", "Ni", "Gamsate"], ref: "Piancilna 1:3", note: "Pasian in a masa-in ”Khuavak om hen” ci a, ni pen ni lina ni-in piangsak hi." },
+        { q: "Pasian in mihing bang ni-in piangsak ahi hiam?", options: ["Ni ngana ni-in", "Ni gukna ni-in", "Ni sagihna ni-in"], ref: "Piancilna 1:26–31", note: "Mihing pen ni gukna ni-in, Pasian lim bangin kipiansak a, ni sagihna ni-in Pasian tawlnga hi." },
+        { q: "Eden huan sungah Adam leh Eve in koi singkung gah ne lo ding ahi uh hiam?", options: ["Nuntakna singkung gah", "Theikung gah", "A pha leh a sia theihna singkung gah"], ref: "Piancilna 2:16–17", note: "Singgah khempeuh ne thei uh a, a pha leh a sia theihna singkung gah bek ne lo ding uh hi." },
+        { q: "A kikhak singgah ne dingin Eve kua in kheem ahi hiam?", options: ["Gulpi", "Ngiate", "Vantungmi khat"], ref: "Piancilna 3:1–6", note: "Gulpi in si lo ding na hi uh ci a, Eve in gah la-in Adam zong pia hi." },
+        { q: "Kain in a sanggampa Abel tungah bang bawl ahi hiam?", options: ["A tuute gu hi", "Amah that hi", "Silate-in zuak hi"], ref: "Piancilna 4:8", note: "Kain in Abel hazat a, lo sungah amah that hi." },
+        { q: "Noah tembaw sungah mi bangzah kihonkhia ahi hiam?", options: ["Guk", "Sawm le nih", "Giat"], ref: "Piancilna 7:13", note: "Noah, a zi, a tapa thum leh amau zite – mi giat hi uh hi." },
+        { q: "Tuikhang lai-in guah bangzah sawt zu ahi hiam?", options: ["Ni sawmli leh zan sawmli", "Ni sagih", "Kum khat"], ref: "Piancilna 7:12", note: "Guah ni sawmli leh zan sawmli zu a, tui in mualte khuh hi." },
+        { q: "Banghangin mite in Babel tausang lam nawn lo uh ahi hiam?", options: ["Suangte bei hi", "Pasian in amau pau theih loh sak hi", "Tuikhang in tausang susia hi"], ref: "Piancilna 11:7–9", note: "Pasian in amau pau a theih loh nadingun khen a, mite leitung khempeuh ah kithehthang uh hi." },
+        { q: "Pasian in Abraham koi ah pai dingin sam ahi hiam?", options: ["Egypt gam ah", "Rom ah", "Pasian in a lak ding gam ah"], ref: "Piancilna 12:1", note: "Abraham in a gam nusia-in Pasian in a lak gam, Kanaan gam ah pai ding hi." },
+        { q: "Pasian in Abraham kiangah a suante thu bang kamciam pia ahi hiam?", options: ["Aksi bangin tampi ding uh hi", "Egypt gamah kumpipa suak ding uh hi", "Na sem ngei lo ding uh hi"], ref: "Piancilna 15:5", note: "Pasian in aksite lak a, a suante tua bangin tampi ding hi ci-in kamciam pia hi." },
+        { q: "Isaac a suah lai-in Sarah bangzah upa ahi hiam?", options: ["Kum sawmnga", "Kum sawmkua", "Kum zakhat le sawmnih"], ref: "Piancilna 17:17; 21:1–3", note: "Isaac a suah lai-in Sarah kum sawmkua, Abraham kum zakhat upa a, Pasian kamciam bangin piang hi." },
+        { q: "Pasian in a kham ma-in Moria mual tungah Abraham in kua biakpiakna pia ding ahi hiam?", options: ["A nasempa", "A tapa Isaac", "Tuutal khat"], ref: "Piancilna 22:1–12", note: "Pasian in Abraham ze-et a, a kham hi; Abraham in Pasian a zahtakna lak hi." },
+        { q: "Isaac tangin Abraham in bang biakpiakna pia ahi hiam?", options: ["Bawngno khat", "Vakhu nih", "Singkung lakah a ki awk tuutal khat"], ref: "Piancilna 22:13", note: "Abraham in a ki singkung laka awk tuutal khat mu a, tua biakpiakna pia hi." },
+        { q: "Esau in a ta masa hihna Jakob kiangah bang tawh zuak ahi hiam?", options: ["An huan khat tawh", "Kham leh ngum tawh", "Kalaoh sawm tawh"], ref: "Piancilna 25:29–34", note: "Esau gilkial a, a ta masa hihna an huan khat tawh zuak hi." },
+        { q: "Bethel ah Jakob in a mang sungah bang mu ahi hiam?", options: ["A kuang singkung khat", "Van dong a tung kahna khat", "Bawngpi thau sagih"], ref: "Piancilna 28:12", note: "Jakob in leitung pan van dong a tung kahna mu a, Pasian vantungmite kah to kah suk uh hi." },
+        { q: "Jakob in a tapa Josef kiangah bang pia a, a sanggamte hazat uh ahi hiam?", options: ["Puan tuamtuam khat", "Namsau khat", "Kham zungbuh khat"], ref: "Piancilna 37:3–4", note: "Josef in puan tuamtuam khat ngah a, a sanggamte in amah mudah uh hi." },
+        { q: "Banghangin Josef Egypt gamah thong kia ahi hiam?", options: ["Pharaoh kham gu hi", "Egypt gam pan tai hi", "Potifar zi in amah thu zuauthu gen hi"], ref: "Piancilna 39:14–20", note: "Potifar zi in Josef mawhsak zuau a, Potifar in amah thong khia hi." },
+        { q: "Pharaoh mang sunga bawngpi thau sagih leh bawngpi gawng sagih khiatna bang ahi hiam?", options: ["Kum hoih sagih khit ciangin kial kum sagih", "A kim gamte tawh gal sagih", "Pharaoh tapa sagih"], ref: "Piancilna 41:25–30", note: "Josef in mang khiatna gen a: kum sagih hau ding a, tua khit ciangin kum sagih kial tung ding hi." },
+        { q: "Nile gun sunga bawm sunga naungek Moses kua in mu ahi hiam?", options: ["Pharaoh tanu", "Tuucing khat", "Moses sanggamnu Miriam"], ref: "Paikhiatna 2:5–6", note: "Pharaoh tanu in bawm mu a, naungek hehpih in a tapa dingin la hi." },
+        { q: "A kuang singkung kiangah Moses in bang suahkhia ding ahi hiam?", options: ["A puan", "A khedap", "A ciangkhut"], ref: "Paikhiatna 3:5", note: "Pasian in, ”Na dinna mun siangtho ahi manin na khedap suahkhia in” ci hi." },
+        { q: "Egypt gam tunga gimna nunung pen bang ahi hiam?", options: ["Khaute in an ne uh hi", "Gam buppi mial hi", "Ta masa khempeuh si uh hi"], ref: "Paikhiatna 12:29", note: "Zankim in Egypt gam ta masa khempeuh si uh a, Pharaoh in mite paisak hi." },
+        { q: "Paisan masa lai-in Israel mite in kongkhak ah bang nuh uh ahi hiam?", options: ["Sathau", "Paisan tuuno sisan", "Tui"], ref: "Paikhiatna 12:7", note: "Kongkhak a sisan pen lim hi a, susiapa in tua innte kheng hi." },
+        { q: "Israel mite bangci-in Tuipi San galkah uh ahi hiam?", options: ["Gunkuang tawh", "Tui peek in", "Tuipi kikhen a, lei keu tungah pai uh hi"], ref: "Paikhiatna 14:21–22", note: "Moses in a khut zan a, tui kikhen in mite lei keu tungah galkah uh hi." },
+        { q: "Gamdaiah Israel mite in zingsang sim Pasian piak bang ne uh ahi hiam?", options: ["Van pan manna", "Gun pan ngasa", "Egypt gam pan anlum"], ref: "Paikhiatna 16:14–15", note: "Zingsang sim lei tungah manna om a, mite in an dingin lakhawm uh hi." },
+        { q: "Moses in Thupiak Sawm koi ah ngah ahi hiam?", options: ["Egypt gamah", "Sinai mual tungah", "Jerusalem ah"], ref: "Paikhiatna 19–20", note: "Sinai mual tungah Pasian in Moses kiangah Thupiak Sawm a om suangphekte pia hi." },
+        { q: "Moses mual tunga a om lai-in kham bawngno kua in bawl ahi hiam?", options: ["Joshua", "Kaleb", "Aaron"], ref: "Paikhiatna 32:1–4", note: "Mite in Aaron kiangah pasian bawl dingin ngen uh a, amah in amau kham zungbuhte tawh bawngno bawl hi." },
+        { q: "Kamciam gam sung lut dingin Pasian muang, gal en mi nih kua te ahi uh hiam?", options: ["Joshua leh Kaleb", "Ruben leh Simeon", "Nadab leh Abihu"], ref: "Min 14:6–9", note: "Gal en mi sawm in miliante lau uh a, Joshua leh Kaleb in Pasian kamciam muang uh hi." },
+        { q: "Gamdaiah Moses in a khai sumngo gul a en mite tungah bang piang ahi hiam?", options: ["Mittaw suak uh hi", "Gulpi petna pan dam uh hi", "Bangmah piang lo hi"], ref: "Min 21:8–9", note: "Gulpi a pet mite in sumngo gul a et uh ciangin nungta uh hi." },
+        { q: "Jericho kulhte bangci-in puk ahi hiam?", options: ["Zinling hang", "Galte in a nuai uh to uh hi", "Ni sagihna ni-in pengkul mut leh mite kiko khit ciangin"], ref: "Joshua 6:20", note: "Ni sagihna ni-in siampite in pengkul mut uh a, mite kiko uh a, kulh puk hi." },
+        { q: "Rahab in lim dingin a tawlet ah bang khai ahi hiam?", options: ["Puan kang khat", "Khau san khat", "Meivak khat"], ref: "Joshua 2:18", note: "Tawlet a khau san in a kihonkhia ding inn lak hi." },
+        { q: "Barak tawh Israel a makaih thukhenpa leh kamsangnu kua ahi hiam?", options: ["Deborah", "Miriam", "Hannah"], ref: "Thukhenpite 4:4–9", note: "Deborah in Israel thu khen a, Sisera do dingin Barak kiangah thu khak hi." },
+        { q: "Midian mite do dingin Gideon in mi bangzah kem ahi hiam?", options: ["Zathum (300)", "Tul thum (3 000)", "Tul sawmthum le nih (32 000)"], ref: "Thukhenpite 7:7", note: "Pasian in Gideon mi zathum bek kem sak a, gualzawhna Pasian pan ahi cih Israel mite in thei uh hi." },
+        { q: "Samson hatna lian koi ah om ahi hiam?", options: ["A namsau sungah", "A sam sungah", "A puan sungah"], ref: "Thukhenpite 16:17", note: "Samson pen a suah pan Nazir hi a, a sam ah temta in lawng ngei lo hi." },
+        { q: "Ruth in kua zui-in Betlehem ah ciah a, ”Na pai na ah ka pai ding hi” ci ahi hiam?", options: ["Hannah", "Sara", "Naomi"], ref: "Ruth 1:16", note: "Ruth in a gam nusia-in a monu Naomi leh a Pasian zui hi." },
+        { q: "Biakinn sungah zan in naupang Samuel kua in sam ahi hiam?", options: ["Siampi Eli", "Topa (Pasian)", "A nu Hannah"], ref: "1 Samuel 3:4–10", note: "Samuel in Eli sam sa a, ahih hangin Topa in amah sam hi." },
+        { q: "Banghangin Pasian in Saul kumpipa dingin nial ahi hiam?", options: ["A khangno lua hang", "Biakinn lam hang", "Pasian thupiak mang lo hang"], ref: "1 Samuel 15:22–23", note: "Saul in thumang lo-in a hoih pen gallak nate kem a, Samuel in thumanna pen biakpiakna sangin hoih zaw hi ci hi." },
+        { q: "David in milian Goliath bang tawh zo ahi hiam?", options: ["Namsau leh lum tawh", "Suangsepna leh suang khat tawh", "Thal leh thalpeu tawh"], ref: "1 Samuel 17:49–50", note: "David in suang khat sep a, Goliath a tal ah kha-in milian puk hi." },
+        { q: "David in koi khua a khua lian penin bawl ahi hiam?", options: ["Betlehem", "Hebron", "Jerusalem"], ref: "2 Samuel 5:6–9", note: "David in Zion kulh la a, Jerusalem a khua lian penin bawl hi." },
+        { q: "Pasian in na deih bangpeuh ngen in a cih ciangin Solomon in bang ngen ahi hiam?", options: ["Hauhna", "Pilna", "Nuntak sawtna"], ref: "1 Kumpite 3:9–12", note: "Solomon in mite thu khen nading pilna ngen a, Pasian in hauhna leh minthanna zong pia hi." },
+        { q: "Solomon khit ciangin gam a kikhen ciangin Israel gam kumpipa kua suak ahi hiam?", options: ["Rehoboam", "Jeroboam", "Ahab"], ref: "1 Kumpite 12:20", note: "Beh sawm in Jeroboam kumpipa bawl uh a, Rehoboam in Judah gam kem hi." },
+        { q: "Karmel mual tungah Elijah in Pasian kiangah a thunget ciangin bang piang ahi hiam?", options: ["Guah zu pah hi", "Van pan mei hong kia-in biakpiakna kangtum hi", "Mual ling hi"], ref: "1 Kumpite 18:38", note: "Topa mei hong kia-in biakpiakna, sing, suang leh tui kangtum a, mite in ”Topa pen Pasian hi!” ci-in kiko uh hi." },
+        { q: "Elisha in sathau um neu bek a nei meigongnu dingin bang bawl ahi hiam?", options: ["Sathau in um tampi dim hi", "Kham pia hi", "Inn lam sak hi"], ref: "2 Kumpite 4:1–7", note: "Meigongnu in a vengte kiang pan umte la a, sathau in um khempeuh dim hi. Sathau zuakin a leiba lo hi." },
+        { q: "Nineveh pai ding sangin Jonah koi ah tai ahi hiam?", options: ["Egypt gam ah", "Tarshish ah", "Jerusalem ah"], ref: "Jonah 1:3", note: "Jonah in Topa nasep pan tai dingin Tarshish a pai gunkuang tungah tuang hi." },
+        { q: "Jonah ngapi gil sungah bangzah sawt om ahi hiam?", options: ["Ni khat leh zan khat", "Ni sagih", "Ni thum leh zan thum"], ref: "Jonah 1:17", note: "Jonah ngapi gil sungah ni thum leh zan thum om a, tua munah Pasian kiangah thungen hi." },
+        { q: "Banghangin Daniel humpinelkai leihawm sungah kilawn ahi hiam?", options: ["Kumpipa khamna om napi Pasian kiangah thungen hi", "Biakinn pan gu hi", "Na sem nuam lo hi"], ref: "Daniel 6:10–16", note: "Kumpipa in kham napi Daniel ni khatin thumvei Pasian kiangah thungen den hi." },
+        { q: "Daniel lawmte bangzah a kuang meikhuk sungah kilawn ahi hiam?", options: ["Nih", "Thum", "Sagih"], ref: "Daniel 3:19–25", note: "Shadrach, Meshach leh Abednego in kham milim bia nuam lo uh a, meikhuk sungah kilawn uh a, Pasian in honkhia hi." },
+        { q: "Esther a khangto sak a beh kua ahi hiam?", options: ["Haman", "Kumpipa Ahasuerus", "Mordekai"], ref: "Esther 2:5–7", note: "Esther nu leh pa a sih ciangin Mordekai in amah a tanu bangin kem hi." },
+        { q: "Saltanna pan a ciah kik khit uh ciangin Jerusalem ah mite a kikhop ciangin Ezra in bang bawl ahi hiam?", options: ["Mite kiangah Moses thukham sim hi", "Khua kulh lam hi", "Kumpipa khat lukhu khusak hi"], ref: "Nehemiah 8:1–3", note: "Ezra in zingsang pan sun dong thukham ging takin sim a, mite in lim takin ngai uh hi." },
+        { q: "Nehemiah in Jerusalem ah bang lam kik ahi hiam?", options: ["Biakinn", "Khua kulh", "Kumpipa inn"], ref: "Nehemiah 2:17; 6:15", note: "Nehemiah in Jerusalem kulh lamna makaih a, ni sawmnga le nih sungin kizo hi." },
+        { q: "Job in a neih khempeuh a mangthang khit ciangin bang ci ahi hiam?", options: ["”Topa in pia a, Topa in la kik hi; Topa min kiphat hen”", "”Pasian in kei hong mangngilh tawntung hi”", "”Thungen nawn ngei lo ding hi”"], ref: "Job 1:21", note: "Job dah napi a muk tawh mawh lo a, Topa min phat lai hi." }
+      ];
+
       // ---------- Categories & question bank ----------
       // Goal: 10 categories x 50 questions = at least 500. Categories are
       // filled one at a time; empty categories show as "coming soon".
@@ -817,7 +927,8 @@
       var COUNT_CHOICES = [5, 10, 20, 30, 50];
 
       // Stable IDs: jul-01..jul-20 are the original Christmas questions
-      // (wording unchanged), jul-21..jul-50 the new ones.
+      // (wording unchanged), jul-21..jul-50 the new ones, gt-01..gt-50
+      // category 2 (Gamla testamentets berättelser).
       var QUESTION_BANK = [];
       QUESTIONS.forEach(function (q, i) {
         QUESTION_BANK.push({
@@ -835,6 +946,15 @@
           correct: q.correct,
           sv: { q: q.q, options: q.options, ref: q.ref, note: q.note },
           zo: QUESTIONS_NEW_ZO_TEXT[i]
+        });
+      });
+      QUESTIONS_GT.forEach(function (q, i) {
+        QUESTION_BANK.push({
+          id: "gt-" + (i + 1 < 10 ? "0" : "") + (i + 1),
+          cat: "gt",
+          correct: q.correct,
+          sv: { q: q.q, options: q.options, ref: q.ref, note: q.note },
+          zo: QUESTIONS_GT_ZO_TEXT[i]
         });
       });
       var QUESTION_BY_ID = {};
